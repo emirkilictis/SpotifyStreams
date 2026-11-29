@@ -2544,21 +2544,125 @@ function applyCardTheme(el, theme) {
   el.style.boxShadow = `0 25px 60px rgba(0,0,0,0.6), 0 0 70px ${theme.glow || theme.accent + '55'}`;
 }
 
+// ===== JT era skins for the album Daily Card =====
+// Each JT album card can wear its own era instead of a flat palette: the storm
+// sky and chrome of Justified, FSLS's white shirt and red Bodoni lockup, the
+// black-and-white (then gold) optometrist of 20/20, Man of the Woods' orange
+// frame and handwriting, and the dusk sky of Everything I Thought It Was. The
+// layout and every number stay exactly the default card's; only the skin
+// changes (see .dc-era-* in style.css).
+//
+// The era is its own swatch ("Era") and the default on JT album cards. The
+// choice made on an era card is saved separately from the one every other card
+// uses, so picking Midnight for a song card doesn't take the eras away, and
+// picking Noir on an era card doesn't repaint every other card.
+const JT_ERAS = {
+  justified: { name: 'Justified', year: '2002', page: '#0b0e14', accent: '#a9c8e6', swatchBg: '#3e5470' },
+  fsls:      { name: 'FutureSex/LoveSounds', year: '2006', page: '#f3f1ec', accent: '#c8102e', swatchBg: '#f3f1ec', light: true },
+  tte1:      { name: 'The 20/20 Experience', year: '2013', page: '#070707', accent: '#f2f2f2', swatchBg: '#070707' },
+  tte2:      { name: 'The 20/20 Experience', year: '2013', page: '#080705', accent: '#d9b86c', swatchBg: '#080705' },
+  ttec:      { name: 'The 20/20 Experience', year: '2013', page: '#080705', accent: '#e2c27d', swatchBg: '#2a2214' },
+  motw:      { name: 'Man of the Woods', year: '2018', page: '#ec6524', accent: '#c4501a', swatchBg: '#ec6524', light: true },
+  eitiw:     { name: 'Everything I Thought It Was', year: '2024', page: '#100c0e', accent: '#f2b28c', swatchBg: '#9a5a6c' },
+};
+
+// By title, not album id: JT's catalogue has several ids per album (FSLS has
+// three cards, the Deluxe card counts two ids) and new editions keep arriving.
+function jtEraKey(title) {
+  if (currentArtist !== JT_ARTIST_ID) return null;
+  const t = String(title || '').toLowerCase();
+  if (/everything i thought it was/.test(t)) return 'eitiw';
+  if (/man of the woods/.test(t)) return 'motw';
+  if (/20\/20/.test(t)) {
+    if (/complete experience/.test(t)) return 'ttec';
+    if (/2 of 2/.test(t)) return 'tte2';
+    return 'tte1';
+  }
+  if (/futuresex\s*\/\s*lovesounds/.test(t)) return 'fsls';
+  if (/^justified\b/.test(t)) return 'justified';
+  return null;
+}
+
+let dailyCardEraKey = null;   // set by openDailyCard for the album on screen
+const ERA_THEME_KEY = 'dc_card_theme_era';
+let eraThemeId = 'era';
+try { eraThemeId = localStorage.getItem(ERA_THEME_KEY) || 'era'; } catch (e) { /* private mode */ }
+if (eraThemeId !== 'era' && !CARD_THEMES.some((t) => t.id === eraThemeId)) eraThemeId = 'era';
+
+// Display faces the eras need, fetched only the first time an era card opens
+// so no other page pays for them. html2canvas draws from the document's own
+// fonts, so the export waits on the same promise.
+let eraFontsPromise = null;
+function loadEraFonts() {
+  if (eraFontsPromise) return eraFontsPromise;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@0,400;0,600;0,800;1,400&family=Homemade+Apple&display=swap';
+  const linked = new Promise((resolve) => { link.onload = resolve; link.onerror = resolve; });
+  document.head.appendChild(link);
+  eraFontsPromise = linked.then(() => Promise.all([
+    '40px "Anton"', '800 40px "Bodoni Moda"', '400 20px "Bodoni Moda"', 'italic 400 20px "Bodoni Moda"', '30px "Homemade Apple"',
+  ].map((f) => document.fonts.load(f).catch(() => null)))).catch(() => null);
+  return eraFontsPromise;
+}
+
+// Which saved choice drives this card: the era one while an era album is open.
+function cardThemeIdFor(el) {
+  return el && el === dailyCardEl && dailyCardEraKey ? eraThemeId : cardThemeId;
+}
+
+const ERA_CLASSES = Object.keys(JT_ERAS).map((k) => `dc-era-${k}`);
+function applyDailyCardSkin() {
+  if (!dailyCardEl) return;
+  const id = cardThemeIdFor(dailyCardEl);
+  const era = dailyCardEraKey && id === 'era' ? JT_ERAS[dailyCardEraKey] : null;
+  dailyCardEl.classList.remove('dc-era', ...ERA_CLASSES);
+  if (!era) {
+    applyCardTheme(dailyCardEl, resolveCardTheme(id === 'era' ? 'artist' : id, cardCoverAccent(dailyCardEl)));
+    return;
+  }
+  // The skin lives in CSS; clear what applyCardTheme painted inline so the
+  // era's own background, border and accent win.
+  dailyCardEl.classList.add('dc-era', `dc-era-${dailyCardEraKey}`);
+  dailyCardEl.classList.toggle('dc-light', !!era.light);
+  ['background', 'border-color', 'box-shadow', '--dc-accent', '--dc-accent-rgb'].forEach((p) => dailyCardEl.style.removeProperty(p));
+}
+
+// The flat colour html2canvas paints behind the daily card's rounded corners.
+function dailyCardPageColour() {
+  const id = cardThemeIdFor(dailyCardEl);
+  if (dailyCardEraKey && id === 'era') return JT_ERAS[dailyCardEraKey].page;
+  return resolveCardTheme(id === 'era' ? 'artist' : id).page || '#080c14';
+}
+
 // Repaint whichever card is on screen and sync every picker's active state.
 function refreshCardThemes() {
-  applyCardTheme(dailyCardEl, resolveCardTheme(cardThemeId, cardCoverAccent(dailyCardEl)));
+  applyDailyCardSkin();
   applyCardTheme(songCardEl, resolveCardTheme(cardThemeId, cardCoverAccent(songCardEl)));
   applyCardTheme(milestoneCardEl, resolveCardTheme(cardThemeId));
   applyStatsCardTheme();
-  const swatchAccent = resolveCardTheme('artist', cardCoverAccent(activeCardEl())).accent;
+  const active = activeCardEl();
+  const activeId = cardThemeIdFor(active);
+  const eraShown = !!(active && active === dailyCardEl && dailyCardEraKey);
+  const era = eraShown ? JT_ERAS[dailyCardEraKey] : null;
+  const swatchAccent = resolveCardTheme('artist', cardCoverAccent(active)).accent;
   document.querySelectorAll('.dc-theme-swatch').forEach((b) => {
-    const selected = b.dataset.theme === cardThemeId;
+    const selected = b.dataset.theme === activeId;
     b.classList.toggle('active', selected);
     b.setAttribute('aria-pressed', String(selected));
     if (b.dataset.theme === 'artist') {
       // The Artist swatch shows the colour the default card will actually use.
       b.style.setProperty('--sw-accent', swatchAccent);
       b.style.setProperty('--sw-bg', '#111a2e');
+    }
+    if (b.dataset.theme === 'era') {
+      b.hidden = !eraShown;
+      if (era) {
+        b.title = `${era.name} era`;
+        b.setAttribute('aria-label', `${era.name} era theme`);
+        b.style.setProperty('--sw-accent', era.accent);
+        b.style.setProperty('--sw-bg', era.swatchBg);
+      }
     }
   });
 }
@@ -2567,7 +2671,9 @@ function buildCardThemePickers() {
   document.querySelectorAll('[data-theme-picker]').forEach((container) => {
     if (container.dataset.built) return;
     container.dataset.built = '1';
-    container.innerHTML = CARD_THEMES.map((t) => {
+    // The Era swatch leads and only shows on a JT era card (refreshCardThemes).
+    container.innerHTML = `<button type="button" class="dc-theme-swatch dc-era-swatch" data-theme="era" title="Era" aria-label="Era theme"
+                aria-pressed="false" hidden></button>` + CARD_THEMES.map((t) => {
       const r = t.id === 'artist' ? resolveCardTheme('artist') : t;
       const swBg = r.page || '#111a2e';
       return `<button type="button" class="dc-theme-swatch" data-theme="${t.id}" title="${t.name}" aria-label="${t.name} theme"
@@ -2576,8 +2682,14 @@ function buildCardThemePickers() {
     container.addEventListener('click', (e) => {
       const btn = e.target.closest('.dc-theme-swatch');
       if (!btn) return;
-      cardThemeId = btn.dataset.theme;
-      try { localStorage.setItem(CARD_THEME_KEY, cardThemeId); } catch (err) { /* private mode */ }
+      const onEraCard = activeCardEl() === dailyCardEl && !!dailyCardEraKey;
+      if (onEraCard) {
+        eraThemeId = btn.dataset.theme;
+        try { localStorage.setItem(ERA_THEME_KEY, eraThemeId); } catch (err) { /* private mode */ }
+      } else if (btn.dataset.theme !== 'era') {
+        cardThemeId = btn.dataset.theme;
+        try { localStorage.setItem(CARD_THEME_KEY, cardThemeId); } catch (err) { /* private mode */ }
+      }
       refreshCardThemes();
     });
   });
@@ -2714,8 +2826,11 @@ async function openDailyCard() {
   if (!currentAlbumMeta || !dailyCardEl) return;
   const { albumId, title, coverUrl } = currentAlbumMeta;
 
+  dailyCardEraKey = jtEraKey(title);
+  const eraFonts = dailyCardEraKey ? loadEraFonts() : null;
   dailyCardModal.classList.remove('hidden');
   buildCardThemePickers();   // idempotent; also applies the saved colour theme
+  refreshCardThemes();       // the era (or not) of THIS album, on a reopened picker too
   dailyCardEl.innerHTML = `<div class="dc-total" style="padding:30px 0;text-align:center;">Loading…</div>`;
 
   try {
@@ -2790,13 +2905,50 @@ async function openDailyCard() {
     const totalCls = totalChange > 0 ? 'dc-pos' : (totalChange < 0 ? 'dc-neg' : 'dc-muted');
     const edition = String(title || '').match(/\s*[([]((?:complete|deluxe|expanded|special|anniversary)[^)[\]]*)[)\]]\s*$/i);
     const albumName = edition ? title.slice(0, edition.index).trim() : title;
+
+    // Era lockups. Both the plain and the era head are in the markup; CSS shows
+    // one or the other (.dc-era-only / .dc-plain-only), so switching swatches
+    // never has to rebuild the card.
+    let eraHead = '';
+    let eraFoot = '';
+    if (dailyCardEraKey) {
+      const era = JT_ERAS[dailyCardEraKey];
+      const parts = String(currentArtistName || 'Justin Timberlake').trim().split(/\s+/);
+      const last = parts.length > 1 ? parts.pop() : '';
+      const artistLockup = `<div class="dc-artist dc-era-artist"><span class="dc-era-first">${esc(parts.join(' '))}</span>${last ? ` <span class="dc-era-last">${esc(last)}</span>` : ''}</div>`;
+      if (dailyCardEraKey.startsWith('tte')) {
+        // "The 20/20 Experience - 2 of 2 (Deluxe)" → THE 20/20 / EXPERIENCE + "2 of 2 (Deluxe)"
+        const rest = String(title || '').replace(/^the 20\/20 experience\s*(?:-\s*)?/i, '').replace(/^\((.*)\)$/, '$1').trim();
+        eraHead = `
+          <div class="dc-era-mono"><span>J</span><i></i><span>T</span></div>
+          <div class="dc-album dc-era-album"><span class="dc-2020-big">THE 20/20</span><span class="dc-2020-small">EXPERIENCE</span></div>
+          ${artistLockup}
+          ${rest ? `<div class="dc-edition">${esc(rest)}</div>` : ''}`;
+      } else {
+        // Any trailing bracket is the edition here — "(Standard)" too, which
+        // the generic edition match above leaves in the name.
+        const split = String(title || '').match(/^(.*?)\s*[([]([^)\]]+)[)\]]\s*$/);
+        const eraName = split ? split[1] : albumName;
+        const eraEdition = split ? `<div class="dc-edition">${esc(split[2])}</div>` : '';
+        const albumLine = `<div class="dc-album dc-era-album">${esc(eraName)}</div>`;
+        // FSLS keeps the cover's lockup: JUSTIN TIMBERLAKE over the album name.
+        eraHead = dailyCardEraKey === 'fsls'
+          ? `${artistLockup}${albumLine}${eraEdition}`
+          : `${albumLine}${artistLockup}${eraEdition}`;
+      }
+      eraFoot = `<span class="dc-era-only dc-era-tag">${esc(era.name)} era · ${era.year}</span>`;
+    }
+
     dailyCardEl.innerHTML = `
       <div class="dc-header">
         ${coverUrl ? `<img class="dc-cover" src="${coverUrl}" crossorigin="anonymous" alt="">` : ''}
         <div class="dc-head-text">
+          ${eraHead ? `<div class="dc-era-only dc-era-head">${eraHead}</div>` : ''}
+          <div class="dc-plain-only dc-plain-head">
           <div class="dc-album">${esc(albumName) || 'Album'}</div>
           <div class="dc-artist">${esc(currentArtistName || '')}</div>
           ${edition ? `<div class="dc-edition">${esc(edition[1])}</div>` : ''}
+          </div>
           <div class="dc-date">${formatCardDate(toStreamDay(recordedDate))}</div>
           <div class="dc-summary">
             <div class="dc-summary-metrics">
@@ -2835,8 +2987,10 @@ async function openDailyCard() {
           </tr>
         </tfoot>
       </table>
-      <div class="dc-footer"><span class="dc-dot"></span><b>${esc(currentArtistName || '')}</b> Spotify Streams — Fan Dashboard</div>
+      <div class="dc-footer"><span class="dc-dot"></span><b>${esc(currentArtistName || '')}</b> Spotify Streams — Fan Dashboard${eraFoot}</div>
     `;
+    // Faces that arrive after the first paint re-flow the head; nothing else.
+    if (eraFonts) eraFonts.then(() => fitAlbumDailyCard());
   } catch (e) {
     dailyCardEl.innerHTML = `<div class="dc-total" style="padding:30px 0;text-align:center;">Failed to load.</div>`;
   }
@@ -2852,6 +3006,7 @@ async function downloadDailyCard() {
   }
   try {
     // Capture only after the same fonts used in the preview have loaded.
+    if (dailyCardEraKey) await loadEraFonts();
     await document.fonts.ready;
     // Always render the PNG at the full desktop card width so the exported
     // image looks identical regardless of the (possibly narrow) mobile preview.
@@ -2859,7 +3014,7 @@ async function downloadDailyCard() {
       ignoreElements: ignoreOutside(dailyCardModal || dailyCardEl),
       // Match the chosen card theme's base colour, otherwise a light card gets
       // dark corners where the rounded border is anti-aliased.
-      backgroundColor: resolveCardTheme(cardThemeId).page || '#080c14',
+      backgroundColor: dailyCardPageColour(),
       // Export the full 820px layout at 2x, independently of preview scaling.
       scale: 2,
       useCORS: true,

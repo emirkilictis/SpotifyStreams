@@ -6884,3 +6884,183 @@ body.modal-open .sync-banner {
 @media (prefers-reduced-motion: reduce) {
 .ai-chart-row, .ai-period-btn, .ai-category-btn, .ai-kind-btn, .ai-kind-btn::after, .ai-charts-back, .ai-chart-arrow { transition: none; }
 }
+
+/* ==========================================================================
+   JT era skins for the album Daily Card (JT_ERAS / applyDailyCardSkin in
+   app.js). Same layout and numbers as every other card; each era only swaps
+   the page, the head lockup and the rules. html2canvas draws these, so: no
+   background-clip text, no blend modes, no filters. Numbers keep Arial (see
+   the block above) — only headings take the era faces.
+   ========================================================================== */
+#daily-card .dc-plain-head,
+#daily-card .dc-era-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#daily-card .dc-era-only { display: none; }
+#daily-card.dc-era .dc-era-head { display: flex; }
+#daily-card.dc-era .dc-plain-only { display: none; }
+#daily-card.dc-era .dc-era-tag { display: inline; margin-left: 6px; padding-left: 9px; border-left: 1px solid var(--dc-line-strong); text-transform: uppercase; letter-spacing: 1.2px; }
+#daily-card.dc-era .dc-era-album { text-transform: none; }
+#daily-card.dc-era .dc-era-artist { color: var(--dc-accent); }
+
+/* --- Justified (2002): storm sky, black leather, chrome wordmark ---------- */
+#daily-card.dc-era-justified {
+  --dc-accent: #a9c8e6; --dc-accent-rgb: 169, 200, 230;
+  --dc-text: #f1f5fa; --dc-text-2: #b7c5d6; --dc-muted: #8797ab;
+  --dc-line: rgba(200, 220, 240, 0.10); --dc-line-strong: rgba(200, 220, 240, 0.24);
+  --dc-zebra: rgba(160, 190, 225, 0.035);
+  --dc-pos: #7fe0a6; --dc-pos-rgb: 127, 224, 166;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(214, 228, 244, 0.34) 0%, rgba(214, 228, 244, 0) 38%),
+    radial-gradient(ellipse at 85% 6%, rgba(150, 178, 210, 0.30) 0%, rgba(150, 178, 210, 0) 36%),
+    linear-gradient(180deg, #4d6582 0%, #2c3c52 18%, #151d2a 42%, #0b0e14 100%);
+  border: 1px solid rgba(190, 210, 232, 0.30);
+}
+#daily-card.dc-era-justified .dc-era-album {
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400; font-size: 58px; line-height: 1; letter-spacing: 1px;
+  text-transform: uppercase; color: #f4f7fb;
+  text-shadow: 0 1px 0 #c5d1de, 0 2px 0 #8d9eb3, 0 3px 0 #5c6e85, 0 10px 22px rgba(0, 0, 0, 0.55);
+}
+#daily-card.dc-era-justified .dc-era-artist { color: #e3ecf6; font-size: 12px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; margin-top: 4px; }
+#daily-card.dc-era-justified .dc-cover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); border: 1px solid rgba(220, 232, 245, 0.35); }
+#daily-card.dc-era-justified .dc-divider { background: linear-gradient(90deg, rgba(220, 232, 245, 0), rgba(220, 232, 245, 0.7) 50%, rgba(220, 232, 245, 0)); }
+#daily-card.dc-era-justified .dc-table tfoot td { border-top-color: rgba(220, 232, 245, 0.55); }
+
+/* --- FutureSex/LoveSounds (2006): white shirt, black tie, red Bodoni ------ */
+#daily-card.dc-era-fsls {
+  --dc-accent: #c8102e; --dc-accent-rgb: 200, 16, 46;
+  --dc-text: #0d0d0d; --dc-text-2: #474747; --dc-muted: #7a7a7a;
+  --dc-line: rgba(0, 0, 0, 0.09); --dc-line-strong: rgba(0, 0, 0, 0.85);
+  --dc-zebra: rgba(0, 0, 0, 0.025);
+  --dc-pos: #0f7a3a; --dc-pos-rgb: 15, 122, 58;
+  --dc-neg: #c8102e; --dc-neg-rgb: 200, 16, 46;
+  background: linear-gradient(170deg, #ffffff 0%, #f3f1ec 100%);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+#daily-card.dc-era-fsls .dc-era-artist {
+  font-family: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  font-weight: 800; font-size: 36px; line-height: 1; letter-spacing: 0.5px; text-transform: uppercase;
+}
+#daily-card.dc-era-fsls .dc-era-first { color: #0d0d0d; }
+#daily-card.dc-era-fsls .dc-era-last { color: #c8102e; }
+#daily-card.dc-era-fsls .dc-era-album {
+  font-family: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  font-weight: 400; font-size: 17px; line-height: 1.3; letter-spacing: 3.5px; text-transform: uppercase; margin-top: 6px;
+}
+#daily-card.dc-era-fsls .dc-edition {
+  border: 0; padding: 0; border-radius: 0;
+  font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 14px; color: #474747;
+}
+#daily-card.dc-era-fsls .dc-cover { border-radius: 0; border: 1px solid #0d0d0d; }
+#daily-card.dc-era-fsls .dc-divider { height: 0; background: none; border-top: 2px solid #0d0d0d; border-bottom: 1px solid #0d0d0d; padding-top: 2px; }
+#daily-card.dc-era-fsls .dc-table th { font-family: 'Bodoni Moda', Georgia, serif; color: #0d0d0d; letter-spacing: 1.2px; }
+#daily-card.dc-era-fsls .dc-table tfoot td { background: #0d0d0d; color: #ffffff; border-top: 0; padding-bottom: 10px; }
+#daily-card.dc-era-fsls .dc-table tfoot td:first-child { border-radius: 4px 0 0 4px; }
+#daily-card.dc-era-fsls .dc-table tfoot td:last-child { border-radius: 0 4px 4px 0; }
+#daily-card.dc-era-fsls .dc-table tfoot td.dc-pos { color: #74e39f; }
+#daily-card.dc-era-fsls .dc-table tfoot td.dc-neg { color: #ff7a8c; }
+#daily-card.dc-era-fsls .dc-table tfoot td.dc-muted { color: #b9b9b9; }
+#daily-card.dc-era-fsls .dc-footer { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 11px; }
+
+/* --- The 20/20 Experience (2013): black tie, wide-set type; 2 of 2 and the
+       Complete Experience turn gold ---------------------------------------- */
+#daily-card.dc-era-tte1,
+#daily-card.dc-era-tte2,
+#daily-card.dc-era-ttec {
+  --dc-text: #f5f5f5; --dc-text-2: #b5b5b5; --dc-muted: #7f7f7f;
+  --dc-line: rgba(255, 255, 255, 0.09); --dc-line-strong: rgba(255, 255, 255, 0.28);
+  --dc-zebra: rgba(255, 255, 255, 0.025);
+}
+#daily-card.dc-era-tte1 {
+  --dc-accent: #f2f2f2; --dc-accent-rgb: 242, 242, 242;
+  background: radial-gradient(circle at 50% -8%, #3c3c3c 0%, #121212 42%, #070707 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+}
+#daily-card.dc-era-tte2 {
+  --dc-accent: #d9b86c; --dc-accent-rgb: 217, 184, 108;
+  background: radial-gradient(circle at 50% -8%, #4c3d1e 0%, #16110a 42%, #080705 100%);
+  border: 1px solid rgba(217, 184, 108, 0.38);
+}
+#daily-card.dc-era-ttec {
+  --dc-accent: #e2c27d; --dc-accent-rgb: 226, 194, 125;
+  background: linear-gradient(180deg, #5a4622 0%, #2a2112 20%, #100d07 46%, #080705 100%);
+  border: 1px solid rgba(226, 194, 125, 0.45);
+  border-top: 4px solid #e2c27d;
+}
+#daily-card.dc-era-tte1 .dc-era-mono,
+#daily-card.dc-era-tte2 .dc-era-mono,
+#daily-card.dc-era-ttec .dc-era-mono {
+  display: flex; align-items: center; gap: 16px;
+  font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 30px; line-height: 1; color: var(--dc-accent);
+  margin-bottom: 8px;
+}
+#daily-card .dc-era-mono i { flex: 1; height: 1px; background: rgba(var(--dc-accent-rgb), 0.45); }
+#daily-card .dc-2020-big {
+  display: block; font-family: 'Outfit', sans-serif; font-weight: 300;
+  font-size: 46px; line-height: 1.02; letter-spacing: 13px; color: var(--dc-text);
+}
+#daily-card .dc-2020-small {
+  display: block; font-family: 'Outfit', sans-serif; font-weight: 600;
+  font-size: 13px; line-height: 1.6; letter-spacing: 10.5px; color: var(--dc-accent); margin-top: 2px;
+}
+#daily-card.dc-era-tte1 .dc-era-artist,
+#daily-card.dc-era-tte2 .dc-era-artist,
+#daily-card.dc-era-ttec .dc-era-artist { font-size: 11px; font-weight: 600; letter-spacing: 5px; text-transform: uppercase; color: var(--dc-text-2); margin-top: 4px; }
+#daily-card.dc-era-tte1 .dc-cover,
+#daily-card.dc-era-tte2 .dc-cover,
+#daily-card.dc-era-ttec .dc-cover { border-radius: 0; border: 1px solid rgba(var(--dc-accent-rgb), 0.35); }
+#daily-card.dc-era-tte1 .dc-edition,
+#daily-card.dc-era-tte2 .dc-edition,
+#daily-card.dc-era-ttec .dc-edition { border-color: rgba(var(--dc-accent-rgb), 0.55); color: var(--dc-accent); border-radius: 0; letter-spacing: 1.5px; text-transform: uppercase; }
+#daily-card.dc-era-tte1 .dc-divider,
+#daily-card.dc-era-tte2 .dc-divider,
+#daily-card.dc-era-ttec .dc-divider { background: rgba(var(--dc-accent-rgb), 0.55); }
+#daily-card.dc-era-tte1 .dc-table th,
+#daily-card.dc-era-tte2 .dc-table th,
+#daily-card.dc-era-ttec .dc-table th { letter-spacing: 2px; }
+#daily-card.dc-era-tte1 .dc-table tfoot td,
+#daily-card.dc-era-tte2 .dc-table tfoot td,
+#daily-card.dc-era-ttec .dc-table tfoot td { border-top-color: rgba(var(--dc-accent-rgb), 0.7); }
+
+/* --- Man of the Woods (2018): orange mount, cream print, handwriting ------ */
+#daily-card.dc-era-motw {
+  --dc-accent: #c4501a; --dc-accent-rgb: 196, 80, 26;
+  --dc-text: #1f2730; --dc-text-2: #56616c; --dc-muted: #87919b;
+  --dc-line: rgba(31, 39, 48, 0.09); --dc-line-strong: rgba(31, 39, 48, 0.28);
+  --dc-zebra: rgba(70, 90, 70, 0.035);
+  --dc-pos: #2f6b3f; --dc-pos-rgb: 47, 107, 63;
+  --dc-neg: #b3361b; --dc-neg-rgb: 179, 54, 27;
+  background: linear-gradient(180deg, #fbf8f2 0%, #f1ebe0 100%);
+  border: 20px solid #ec6524;
+  border-radius: 6px;
+}
+#daily-card.dc-era-motw .dc-era-album {
+  font-family: 'Homemade Apple', 'Snell Roundhand', 'Bradley Hand', cursive;
+  font-weight: 400; font-size: 30px; line-height: 1.55; letter-spacing: 0; color: #2b3440;
+}
+#daily-card.dc-era-motw .dc-era-artist { font-size: 11px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; }
+#daily-card.dc-era-motw .dc-cover { border-radius: 0; border: 7px solid #ffffff; box-shadow: 0 6px 18px rgba(60, 40, 20, 0.22); }
+#daily-card.dc-era-motw .dc-edition { border-color: rgba(196, 80, 26, 0.5); color: #c4501a; }
+#daily-card.dc-era-motw .dc-divider { height: 0; background: none; border-top: 1px dashed rgba(31, 39, 48, 0.35); }
+#daily-card.dc-era-motw .dc-table tfoot td { border-top: 2px solid #ec6524; }
+
+/* --- Everything I Thought It Was (2024): dusk over the desert ------------- */
+#daily-card.dc-era-eitiw {
+  --dc-accent: #f2b28c; --dc-accent-rgb: 242, 178, 140;
+  --dc-text: #fbf3ee; --dc-text-2: #d8c5be; --dc-muted: #a3918e;
+  --dc-line: rgba(255, 225, 210, 0.09); --dc-line-strong: rgba(255, 225, 210, 0.24);
+  --dc-zebra: rgba(255, 210, 190, 0.03);
+  --dc-pos: #8fe3b0; --dc-pos-rgb: 143, 227, 176;
+  background: linear-gradient(180deg, #4a4170 0%, #7c4d6f 10%, #a35d69 19%, #b26e59 26%, #5c3b35 36%, #241a1c 50%, #120d0f 100%);
+  border: 1px solid rgba(255, 210, 190, 0.28);
+}
+#daily-card.dc-era-eitiw .dc-era-album {
+  font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 36px; line-height: 1.08; letter-spacing: -0.5px;
+  color: #ffffff; text-shadow: 0 2px 14px rgba(40, 18, 30, 0.45);
+}
+#daily-card.dc-era-eitiw .dc-era-artist { color: #ffe1cf; font-size: 12px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; margin-top: 4px; }
+#daily-card.dc-era-eitiw .dc-date,
+#daily-card.dc-era-eitiw .dc-big-label,
+#daily-card.dc-era-eitiw .dc-comparison-label { color: #f0ddd5; }
+#daily-card.dc-era-eitiw .dc-head-text { text-shadow: 0 1px 8px rgba(40, 18, 30, 0.35); }
+#daily-card.dc-era-eitiw .dc-cover { border-radius: 4px; box-shadow: 0 12px 30px rgba(30, 12, 20, 0.45); }
+#daily-card.dc-era-eitiw .dc-divider { background: linear-gradient(90deg, rgba(242, 178, 140, 0.8), rgba(242, 178, 140, 0)); }
