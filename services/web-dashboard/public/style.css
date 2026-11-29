@@ -7064,3 +7064,182 @@ body.modal-open .sync-banner {
 #daily-card.dc-era-eitiw .dc-head-text { text-shadow: 0 1px 8px rgba(40, 18, 30, 0.35); }
 #daily-card.dc-era-eitiw .dc-cover { border-radius: 4px; box-shadow: 0 12px 30px rgba(30, 12, 20, 0.45); }
 #daily-card.dc-era-eitiw .dc-divider { background: linear-gradient(90deg, rgba(242, 178, 140, 0.8), rgba(242, 178, 140, 0)); }
+
+/* ==========================================================================
+   Beyoncé era skins (BEY_ERAS in app.js). Same rules as the JT ones above:
+   layout and numbers untouched, nothing html2canvas can't draw.
+   ========================================================================== */
+/* Shared dark neutrals for the dark Beyoncé eras. */
+#daily-card.dc-era-bey-dil, #daily-card.dc-era-bey-bday, #daily-card.dc-era-bey-self,
+#daily-card.dc-era-bey-lemonade, #daily-card.dc-era-bey-gift, #daily-card.dc-era-bey-renaissance,
+#daily-card.dc-era-bey-cowboy {
+  --dc-text: #f6f4f1; --dc-text-2: #bfbab3; --dc-muted: #8c877f;
+  --dc-line: rgba(255, 255, 255, 0.09); --dc-line-strong: rgba(255, 255, 255, 0.26);
+  --dc-zebra: rgba(255, 255, 255, 0.025);
+  --dc-pos: #7fe0a6; --dc-pos-rgb: 127, 224, 166;
+}
+#daily-card[class*="dc-era-bey-"] .dc-era-artist { font-size: 12px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; margin-top: 4px; }
+
+/* --- Dangerously in Love (2003): diamond top on ice blue ------------------ */
+#daily-card.dc-era-bey-dil {
+  --dc-accent: #d6e6f6; --dc-accent-rgb: 214, 230, 246;
+  background:
+    radial-gradient(circle at 78% 4%, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 22%),
+    linear-gradient(180deg, #7f9dbb 0%, #46607f 24%, #1b2738 52%, #111a27 100%);
+  border: 1px solid rgba(214, 230, 246, 0.35);
+}
+#daily-card.dc-era-bey-dil .dc-era-album {
+  font-family: 'Pinyon Script', 'Snell Roundhand', cursive; font-size: 50px; line-height: 1.15; color: #ffffff;
+  text-shadow: 0 0 12px rgba(214, 230, 246, 0.85), 0 2px 10px rgba(10, 20, 40, 0.5);
+}
+#daily-card.dc-era-bey-dil .dc-cover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 28px rgba(214, 230, 246, 0.45); }
+#daily-card.dc-era-bey-dil .dc-divider { background: linear-gradient(90deg, rgba(214, 230, 246, 0), rgba(214, 230, 246, 0.85) 50%, rgba(214, 230, 246, 0)); }
+
+/* --- B'Day (2006): aqua and gold script ----------------------------------- */
+#daily-card.dc-era-bey-bday {
+  --dc-accent: #e7c27a; --dc-accent-rgb: 231, 194, 122;
+  background: linear-gradient(170deg, #5fb8ae 0%, #2e7f7a 26%, #154746 55%, #0b2423 100%);
+  border: 1px solid rgba(231, 194, 122, 0.45);
+}
+#daily-card.dc-era-bey-bday .dc-era-album {
+  font-family: 'Pinyon Script', 'Snell Roundhand', cursive; font-size: 54px; line-height: 1.1; color: #f1d08f;
+  text-shadow: 0 1px 0 #9b7634, 0 4px 14px rgba(5, 30, 28, 0.55);
+}
+#daily-card.dc-era-bey-bday .dc-edition { border-color: rgba(231, 194, 122, 0.6); color: #f1d08f; }
+#daily-card.dc-era-bey-bday .dc-cover { border: 2px solid #e7c27a; }
+#daily-card.dc-era-bey-bday .dc-table tfoot td { border-top-color: #e7c27a; }
+
+/* --- I Am... Sasha Fierce (2008): black and white, silver page ------------ */
+#daily-card.dc-era-bey-sasha {
+  --dc-accent: #111111; --dc-accent-rgb: 17, 17, 17;
+  --dc-text: #111111; --dc-text-2: #4a4c4f; --dc-muted: #7b7e82;
+  --dc-line: rgba(0, 0, 0, 0.09); --dc-line-strong: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(180deg, #f7f7f5 0%, #e4e5e6 60%, #d9dbdc 100%);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+#daily-card.dc-era-bey-sasha .dc-era-album {
+  font-family: 'Bodoni Moda', 'Didot', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.2;
+  letter-spacing: 5px; text-transform: uppercase; color: #111111;
+}
+#daily-card.dc-era-bey-sasha .dc-era-artist { color: #4a4c4f; }
+#daily-card.dc-era-bey-sasha .dc-cover { border-radius: 0; filter: none; }
+#daily-card.dc-era-bey-sasha .dc-divider { height: 0; background: none; border-top: 1px solid #111111; }
+#daily-card.dc-era-bey-sasha .dc-table tfoot td { background: #111111; color: #ffffff; border-top: 0; padding-bottom: 10px; }
+#daily-card.dc-era-bey-sasha .dc-table tfoot td.dc-pos { color: #74e39f; }
+#daily-card.dc-era-bey-sasha .dc-table tfoot td.dc-neg { color: #ff7a8c; }
+
+/* --- 4 (2011): cream page, gold serif, violet --------------------------- */
+#daily-card.dc-era-bey-four {
+  --dc-accent: #9c7127; --dc-accent-rgb: 156, 113, 39;
+  --dc-text: #2a2118; --dc-text-2: #6b5c49; --dc-muted: #998872;
+  --dc-line: rgba(80, 55, 20, 0.10); --dc-line-strong: rgba(156, 113, 39, 0.55);
+  --dc-zebra: rgba(156, 113, 39, 0.04);
+  background: linear-gradient(170deg, #fbf5ea 0%, #f0e5cf 55%, #e9dcc4 100%);
+  border: 1px solid rgba(156, 113, 39, 0.3);
+}
+#daily-card.dc-era-bey-four .dc-era-album {
+  font-family: 'Bodoni Moda', 'Didot', Georgia, serif; font-weight: 800; font-size: 96px; line-height: 0.95; color: #b0853a;
+}
+#daily-card.dc-era-bey-four .dc-era-artist { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 600; letter-spacing: 9px; color: #9c7127; }
+#daily-card.dc-era-bey-four .dc-edition { border-color: rgba(91, 58, 140, 0.5); color: #5b3a8c; }
+#daily-card.dc-era-bey-four .dc-divider { height: 0; background: none; border-top: 1px solid rgba(156, 113, 39, 0.6); }
+
+/* --- BEYONCÉ (2013): pink on black ---------------------------------------- */
+#daily-card.dc-era-bey-self {
+  --dc-accent: #f4a6bd; --dc-accent-rgb: 244, 166, 189;
+  background: linear-gradient(180deg, #121012 0%, #050505 40%, #050505 100%);
+  border: 1px solid rgba(244, 166, 189, 0.3);
+}
+#daily-card.dc-era-bey-self .dc-era-album {
+  font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 66px; line-height: 1; letter-spacing: 3px;
+  text-transform: uppercase; color: #f4a6bd;
+}
+#daily-card.dc-era-bey-self .dc-era-artist { display: none; }
+#daily-card.dc-era-bey-self .dc-edition { border-color: rgba(244, 166, 189, 0.55); color: #f4a6bd; }
+#daily-card.dc-era-bey-self .dc-cover { border-radius: 0; border: 1px solid rgba(244, 166, 189, 0.35); }
+#daily-card.dc-era-bey-self .dc-divider { background: #f4a6bd; }
+
+/* --- Lemonade (2016): black and white, one stroke of yellow ---------------- */
+#daily-card.dc-era-bey-lemonade {
+  --dc-accent: #f7d531; --dc-accent-rgb: 247, 213, 49;
+  background: linear-gradient(180deg, #2e2e2e 0%, #141414 40%, #080808 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+#daily-card.dc-era-bey-lemonade .dc-era-album {
+  font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 44px; line-height: 1.05; letter-spacing: 12px;
+  text-transform: uppercase; color: #ffffff;
+}
+#daily-card.dc-era-bey-lemonade .dc-cover { border-radius: 0; }
+#daily-card.dc-era-bey-lemonade .dc-divider { height: 3px; background: #f7d531; }
+#daily-card.dc-era-bey-lemonade .dc-table tfoot td { border-top-color: #f7d531; }
+
+/* --- The Lion King: The Gift (2019): black and gold ---------------------- */
+#daily-card.dc-era-bey-gift {
+  --dc-accent: #e6b14a; --dc-accent-rgb: 230, 177, 74;
+  background: radial-gradient(circle at 50% -10%, #4a3310 0%, #160f05 45%, #070502 100%);
+  border: 1px solid rgba(230, 177, 74, 0.45);
+  border-top: 5px solid #e6b14a;
+}
+#daily-card.dc-era-bey-gift .dc-era-album {
+  font-family: 'Bodoni Moda', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.2;
+  letter-spacing: 3px; text-transform: uppercase; color: #f0c56a;
+}
+#daily-card.dc-era-bey-gift .dc-edition { border-color: rgba(230, 177, 74, 0.6); color: #f0c56a; }
+#daily-card.dc-era-bey-gift .dc-cover { border: 1px solid rgba(230, 177, 74, 0.6); }
+#daily-card.dc-era-bey-gift .dc-divider { background: linear-gradient(90deg, #e6b14a, rgba(230, 177, 74, 0)); }
+#daily-card.dc-era-bey-gift .dc-table tfoot td { border-top-color: #e6b14a; }
+
+/* --- Homecoming (2019): white page, Coachella yellow ----------------------- */
+#daily-card.dc-era-bey-homecoming {
+  --dc-accent: #8a6a00; --dc-accent-rgb: 138, 106, 0;
+  --dc-text: #121212; --dc-text-2: #4d4d4d; --dc-muted: #7d7d7d;
+  --dc-line: rgba(0, 0, 0, 0.09); --dc-line-strong: rgba(0, 0, 0, 0.7);
+  --dc-zebra: rgba(246, 200, 0, 0.07);
+  background: linear-gradient(180deg, #ffffff 0%, #f3f1ea 100%);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-top: 8px solid #f6c800;
+}
+#daily-card.dc-era-bey-homecoming .dc-era-album {
+  align-self: flex-start; padding: 2px 12px 0; background: #f6c800;
+  font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 38px; line-height: 1.15; letter-spacing: 1px; white-space: nowrap;
+  text-transform: uppercase; color: #121212;
+}
+#daily-card.dc-era-bey-homecoming .dc-era-artist { color: #121212; }
+#daily-card.dc-era-bey-homecoming .dc-edition { border-color: #121212; color: #121212; }
+#daily-card.dc-era-bey-homecoming .dc-cover { border-radius: 0; }
+#daily-card.dc-era-bey-homecoming .dc-divider { height: 0; background: none; border-top: 2px solid #121212; }
+#daily-card.dc-era-bey-homecoming .dc-table tfoot td { border-top: 3px solid #f6c800; }
+
+/* --- RENAISSANCE (2022): chrome on black ---------------------------------- */
+#daily-card.dc-era-bey-renaissance {
+  --dc-accent: #d3d8e0; --dc-accent-rgb: 211, 216, 224;
+  background:
+    radial-gradient(circle at 50% -15%, rgba(210, 218, 230, 0.30) 0%, rgba(210, 218, 230, 0) 45%),
+    linear-gradient(180deg, #1a1b1f 0%, #0a0a0c 50%, #000000 100%);
+  border: 1px solid rgba(211, 216, 224, 0.35);
+}
+#daily-card.dc-era-bey-renaissance .dc-era-album {
+  font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 42px; line-height: 1.05; letter-spacing: 9px;
+  text-transform: uppercase; color: #eef1f5;
+  text-shadow: 0 1px 0 #ffffff, 0 2px 0 #9aa2ae, 0 3px 0 #5d6470, 0 10px 22px rgba(0, 0, 0, 0.6);
+}
+#daily-card.dc-era-bey-renaissance .dc-cover { border-radius: 0; box-shadow: 0 0 0 1px rgba(211, 216, 224, 0.4), 0 10px 30px rgba(0, 0, 0, 0.6); }
+#daily-card.dc-era-bey-renaissance .dc-divider { background: linear-gradient(90deg, rgba(211, 216, 224, 0), #d3d8e0 50%, rgba(211, 216, 224, 0)); }
+#daily-card.dc-era-bey-renaissance .dc-table tfoot td { border-top-color: rgba(211, 216, 224, 0.7); }
+
+/* --- COWBOY CARTER (2024): night rodeo, red white and blue ---------------- */
+#daily-card.dc-era-bey-cowboy {
+  --dc-accent: #e0464b; --dc-accent-rgb: 224, 70, 75;
+  --dc-text: #f5eedf; --dc-text-2: #c4bba9;
+  background: linear-gradient(180deg, #1f2a3d 0%, #121a27 45%, #07090d 100%);
+  border: 1px solid rgba(245, 238, 223, 0.22);
+  border-top: 6px solid #e0464b;
+}
+#daily-card.dc-era-bey-cowboy .dc-era-album {
+  font-family: 'Rye', 'Rockwell', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1;
+  text-transform: uppercase; color: #f5eedf; text-shadow: 0 3px 0 #2c4a7a;
+}
+#daily-card.dc-era-bey-cowboy .dc-edition { border-color: rgba(245, 238, 223, 0.5); color: #f5eedf; }
+#daily-card.dc-era-bey-cowboy .dc-cover { border: 3px solid #f5eedf; border-radius: 4px; }
+#daily-card.dc-era-bey-cowboy .dc-divider { height: 0; background: none; border-top: 2px solid #e0464b; border-bottom: 2px solid #3a5f9e; padding-top: 3px; }
+#daily-card.dc-era-bey-cowboy .dc-table tfoot td { border-top: 2px solid #e0464b; }

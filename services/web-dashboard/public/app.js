@@ -2566,21 +2566,60 @@ const JT_ERAS = {
   eitiw:     { name: 'Everything I Thought It Was', year: '2024', page: '#100c0e', accent: '#f2b28c', swatchBg: '#9a5a6c' },
 };
 
-// By title, not album id: JT's catalogue has several ids per album (FSLS has
+// Beyoncé's eras, from the covers: the diamond top on ice blue (Dangerously
+// in Love), B'Day's aqua and gold script, Sasha Fierce in black and white, the
+// cream and gold of 4, BEYONCÉ's pink on black, Lemonade's black and white
+// with the yellow of "Hold Up", the Gift's black and gold, Homecoming's white
+// page and Coachella yellow, RENAISSANCE's chrome, and COWBOY CARTER's night
+// rodeo in red, white and blue.
+const BEY_ERAS = {
+  'bey-dil':        { name: 'Dangerously in Love', year: '2003', page: '#111a27', accent: '#d6e6f6', swatchBg: '#6f8fae' },
+  'bey-bday':       { name: "B'Day", year: '2006', page: '#0b2423', accent: '#e7c27a', swatchBg: '#2e7f7a' },
+  'bey-sasha':      { name: 'I Am... Sasha Fierce', year: '2008', page: '#d9dbdc', accent: '#111111', swatchBg: '#e6e7e8', light: true },
+  'bey-four':       { name: '4', year: '2011', page: '#e9dcc4', accent: '#9c7127', swatchBg: '#efe3cc', light: true },
+  'bey-self':       { name: 'BEYONCÉ', year: '2013', page: '#050505', accent: '#f4a6bd', swatchBg: '#050505' },
+  'bey-lemonade':   { name: 'Lemonade', year: '2016', page: '#080808', accent: '#f7d531', swatchBg: '#1a1a1a' },
+  'bey-gift':       { name: 'The Gift', year: '2019', page: '#070502', accent: '#e6b14a', swatchBg: '#2a1d08' },
+  'bey-homecoming': { name: 'Homecoming', year: '2019', page: '#f3f1ea', accent: '#8a6a00', swatchBg: '#f6c800', light: true },
+  'bey-renaissance':{ name: 'RENAISSANCE', year: '2022', page: '#000000', accent: '#d3d8e0', swatchBg: '#2a2c31' },
+  'bey-cowboy':     { name: 'COWBOY CARTER', year: '2024', page: '#07090d', accent: '#e0464b', swatchBg: '#1b2433' },
+};
+for (const e of Object.values(BEY_ERAS)) e.artistName = 'Beyoncé';
+const ALL_ERAS = { ...JT_ERAS, ...BEY_ERAS };
+
+// By title, not album id: every catalogue has several ids per album (FSLS has
 // three cards, the Deluxe card counts two ids) and new editions keep arriving.
-function jtEraKey(title) {
-  if (currentArtist !== JT_ARTIST_ID) return null;
-  const t = String(title || '').toLowerCase();
-  if (/everything i thought it was/.test(t)) return 'eitiw';
-  if (/man of the woods/.test(t)) return 'motw';
-  if (/20\/20/.test(t)) {
-    if (/complete experience/.test(t)) return 'ttec';
-    if (/2 of 2/.test(t)) return 'tte2';
-    return 'tte1';
-  }
-  if (/futuresex\s*\/\s*lovesounds/.test(t)) return 'fsls';
-  if (/^justified\b/.test(t)) return 'justified';
-  return null;
+// Ids are literals here: JT_ARTIST_ID is declared further down the file.
+const ERA_MATCHERS = {
+  '31TPClRtHm23RisEBtV3X7': (t) => {
+    if (/everything i thought it was/.test(t)) return 'eitiw';
+    if (/man of the woods/.test(t)) return 'motw';
+    if (/20\/20/.test(t)) {
+      if (/complete experience/.test(t)) return 'ttec';
+      if (/2 of 2/.test(t)) return 'tte2';
+      return 'tte1';
+    }
+    if (/futuresex\s*\/\s*lovesounds/.test(t)) return 'fsls';
+    if (/^justified\b/.test(t)) return 'justified';
+    return null;
+  },
+  '6vWDO969PvNqNYHIOW5v0m': (t) => {
+    if (/^dangerously in love\b/.test(t)) return 'bey-dil';
+    if (/^b'day\b/.test(t)) return 'bey-bday';
+    if (/^i am\.\.\.\s*sasha fierce\b/.test(t)) return 'bey-sasha';
+    if (/^4(\s*\(.*\))?$/.test(t)) return 'bey-four';
+    if (/^beyoncé(\s*\[.*\])?$/.test(t)) return 'bey-self';
+    if (/^lemonade\b/.test(t)) return 'bey-lemonade';
+    if (/^the lion king: the gift\b/.test(t)) return 'bey-gift';
+    if (/^homecoming\b/.test(t)) return 'bey-homecoming';
+    if (/^renaissance\b/.test(t)) return 'bey-renaissance';
+    if (/^cowboy carter\b/.test(t)) return 'bey-cowboy';
+    return null;
+  },
+};
+function eraKeyFor(title) {
+  const match = ERA_MATCHERS[currentArtist];
+  return match ? match(String(title || '').toLowerCase().trim()) : null;
 }
 
 let dailyCardEraKey = null;   // set by openDailyCard for the album on screen
@@ -2597,11 +2636,11 @@ function loadEraFonts() {
   if (eraFontsPromise) return eraFontsPromise;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@0,400;0,600;0,800;1,400&family=Homemade+Apple&display=swap';
+  link.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@0,400;0,600;0,800;1,400&family=Homemade+Apple&family=Pinyon+Script&family=Rye&display=swap';
   const linked = new Promise((resolve) => { link.onload = resolve; link.onerror = resolve; });
   document.head.appendChild(link);
   eraFontsPromise = linked.then(() => Promise.all([
-    '40px "Anton"', '800 40px "Bodoni Moda"', '400 20px "Bodoni Moda"', 'italic 400 20px "Bodoni Moda"', '30px "Homemade Apple"',
+    '40px "Anton"', '800 40px "Bodoni Moda"', '400 20px "Bodoni Moda"', 'italic 400 20px "Bodoni Moda"', '30px "Homemade Apple"', '40px "Pinyon Script"', '40px "Rye"',
   ].map((f) => document.fonts.load(f).catch(() => null)))).catch(() => null);
   return eraFontsPromise;
 }
@@ -2611,11 +2650,11 @@ function cardThemeIdFor(el) {
   return el && el === dailyCardEl && dailyCardEraKey ? eraThemeId : cardThemeId;
 }
 
-const ERA_CLASSES = Object.keys(JT_ERAS).map((k) => `dc-era-${k}`);
+const ERA_CLASSES = Object.keys(ALL_ERAS).map((k) => `dc-era-${k}`);
 function applyDailyCardSkin() {
   if (!dailyCardEl) return;
   const id = cardThemeIdFor(dailyCardEl);
-  const era = dailyCardEraKey && id === 'era' ? JT_ERAS[dailyCardEraKey] : null;
+  const era = dailyCardEraKey && id === 'era' ? ALL_ERAS[dailyCardEraKey] : null;
   dailyCardEl.classList.remove('dc-era', ...ERA_CLASSES);
   if (!era) {
     applyCardTheme(dailyCardEl, resolveCardTheme(id === 'era' ? 'artist' : id, cardCoverAccent(dailyCardEl)));
@@ -2631,7 +2670,7 @@ function applyDailyCardSkin() {
 // The flat colour html2canvas paints behind the daily card's rounded corners.
 function dailyCardPageColour() {
   const id = cardThemeIdFor(dailyCardEl);
-  if (dailyCardEraKey && id === 'era') return JT_ERAS[dailyCardEraKey].page;
+  if (dailyCardEraKey && id === 'era') return ALL_ERAS[dailyCardEraKey].page;
   return resolveCardTheme(id === 'era' ? 'artist' : id).page || '#080c14';
 }
 
@@ -2644,7 +2683,7 @@ function refreshCardThemes() {
   const active = activeCardEl();
   const activeId = cardThemeIdFor(active);
   const eraShown = !!(active && active === dailyCardEl && dailyCardEraKey);
-  const era = eraShown ? JT_ERAS[dailyCardEraKey] : null;
+  const era = eraShown ? ALL_ERAS[dailyCardEraKey] : null;
   const swatchAccent = resolveCardTheme('artist', cardCoverAccent(active)).accent;
   document.querySelectorAll('.dc-theme-swatch').forEach((b) => {
     const selected = b.dataset.theme === activeId;
@@ -2826,7 +2865,7 @@ async function openDailyCard() {
   if (!currentAlbumMeta || !dailyCardEl) return;
   const { albumId, title, coverUrl } = currentAlbumMeta;
 
-  dailyCardEraKey = jtEraKey(title);
+  dailyCardEraKey = eraKeyFor(title);
   const eraFonts = dailyCardEraKey ? loadEraFonts() : null;
   dailyCardModal.classList.remove('hidden');
   buildCardThemePickers();   // idempotent; also applies the saved colour theme
@@ -2912,8 +2951,8 @@ async function openDailyCard() {
     let eraHead = '';
     let eraFoot = '';
     if (dailyCardEraKey) {
-      const era = JT_ERAS[dailyCardEraKey];
-      const parts = String(currentArtistName || 'Justin Timberlake').trim().split(/\s+/);
+      const era = ALL_ERAS[dailyCardEraKey];
+      const parts = String(era.artistName || currentArtistName || '').trim().split(/\s+/);
       const last = parts.length > 1 ? parts.pop() : '';
       const artistLockup = `<div class="dc-artist dc-era-artist"><span class="dc-era-first">${esc(parts.join(' '))}</span>${last ? ` <span class="dc-era-last">${esc(last)}</span>` : ''}</div>`;
       if (dailyCardEraKey.startsWith('tte')) {
