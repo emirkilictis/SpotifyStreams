@@ -44,6 +44,10 @@ const DRIFT_PASS_TOLERANCE = 0.0005;
 // eder ve hâlâ FIFA WC Goals tipi 2 günlük gap'leri yakalar.
 const DEFAULT_FROZEN_AFTER_MS = 24 * 60 * 60 * 1000;
 
+// How far a frozen copy may sit ABOVE the live counter and still be taken for
+// the same linked recording (see the frozen-ahead guard in Pass 1).
+const FROZEN_AHEAD_TOLERANCE = 0.10;
+
 // Per-artist override'lar: bağımsız sayaçlı canlı kopyaları olan sanatçılar
 // için frozen eşiğini yukarı çek — re-recording'ler tek günlük başarısız bir
 // scrape yüzünden yanlışlıkla orijinaliyle birleştirilmesin.
@@ -398,6 +402,30 @@ function shouldKeepSeparate(title) {
     return new Date(d).getTime() < maxDate - ms;
   };
 
+  // The live counter a frozen copy is measured against (frozen-ahead guard):
+  // the cluster's live members AND the live copies an admin rule ties to them.
+  // A recording's live twin can sit under another title — BTS's frozen
+  // "Shingeki no Boudan - Sonpub Remix" is behind the Japanese-titled copy
+  // merged into its head by hand, not behind the 1.6K head itself — and
+  // splitting it there would count the same 2.87M twice.
+  const rowById = new Map(rows.map((r) => [r.id, r]));
+  const rulePartners = new Map();
+  for (const [alias, canon] of Object.entries(manualMerge)) {
+    if (!rulePartners.has(alias)) rulePartners.set(alias, []);
+    if (!rulePartners.has(canon)) rulePartners.set(canon, []);
+    rulePartners.get(alias).push(canon);
+    rulePartners.get(canon).push(alias);
+  }
+  const liveCount = (r) => (r && !isFrozen(r.last_date, r.primary_artist) ? Number(r.max_streams) || 0 : 0);
+  const clusterLiveMax = (cluster) => {
+    let best = 0;
+    for (const m of cluster) {
+      best = Math.max(best, liveCount(m));
+      for (const pid of rulePartners.get(m.id) || []) best = Math.max(best, liveCount(rowById.get(pid)));
+    }
+    return best;
+  };
+
   for (const [key, items] of groups) {
     if (items.length < 2) continue;
 
@@ -470,10 +498,27 @@ function shouldKeepSeparate(title) {
         // SKZ gibi bağımsız sayaçlı re-recording'i olan sanatçılarda eşik
         // yüksek, böylece tek günlük başarısız scrape'te re-recording'ler
         // yanlışlıkla orijinal ile birleştirilmez.
-        const eitherFrozen = isFrozen(item.last_date, item.primary_artist) ||
-                             isFrozen(ref.last_date, ref.primary_artist);
+        const itemFrozen = isFrozen(item.last_date, item.primary_artist);
+        const refFrozen = isFrozen(ref.last_date, ref.primary_artist);
+        const eitherFrozen = itemFrozen || refFrozen;
 
         if (!sameLinkedCount && !eitherFrozen) continue;
+
+        // A frozen linked copy stopped counting, so it can only be BEHIND the
+        // live one. A frozen copy AHEAD of the live counter is a different
+        // recording, and merging it is worse than leaving it apart: the family
+        // MAX then sits on the frozen number and the live song reads 0 daily
+        // for as long as the copy stays frozen. Beyoncé's XO did exactly that —
+        // a compilation copy at 448.8M (frozen 2026-11-08) swallowed the real
+        // 343.8M XO. Celine, Pet Shop Boys and Cardi had the same shape.
+        // 10%, not the 0.5% drift tolerance: a confirmed Spotify removal can
+        // leave a live copy a little under a frozen one, and is shaved
+        // family-wide anyway (reconcileStreamDrops). The live side is the
+        // whole cluster plus its hand-merged twins (clusterLiveMax).
+        if (!sameLinkedCount && itemFrozen) {
+          const live = clusterLiveMax(cluster);
+          if (live > 0 && a > live * (1 + FROZEN_AHEAD_TOLERANCE)) continue;
+        }
 
         // A live/count-aligned match always beats the broad frozen fallback.
         // Inside the same class, the closest counter is the safest linked copy.

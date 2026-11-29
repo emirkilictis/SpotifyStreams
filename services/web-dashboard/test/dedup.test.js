@@ -196,6 +196,46 @@ test('frozen copy chooses the count-aligned live head, not the first same-title 
   assert.equal(client.assignments['say-low'], undefined, 'independent low-count version stays a head');
 });
 
+test('a frozen copy AHEAD of the live counter is a different recording (Beyoncé XO)', async () => {
+  // Regression: a compilation XO at 448.8M stopped being scraped and the frozen
+  // fallback attached it to the live 343.8M XO. The family MAX then sat on the
+  // frozen 448.8M and XO read 0 daily for three weeks.
+  const rows = [
+    { id: 'xo-live', title: 'XO', duration_ms: 215946, is_featured: false,
+      album_id: 'beyonce', primary_artist: 'art1', release_date: D('2013-12-20'), ...live(343_777_994) },
+    { id: 'xo-comp', title: 'XO', duration_ms: 213626, is_featured: true,
+      album_id: 'compilation', primary_artist: 'art1', release_date: null, ...frozen(448_798_368) },
+    // A frozen copy only slightly ahead (a Spotify removal on the live one)
+    // is still the same recording.
+    { id: 'tk-live', title: 'Toxic', duration_ms: 198800, is_featured: false,
+      album_id: 'itz', primary_artist: 'art1', release_date: D('2003-11-12'), ...live(1_000_000_000) },
+    { id: 'tk-frozen', title: 'Toxic', duration_ms: 198800, is_featured: false,
+      album_id: 'best-of', primary_artist: 'art1', release_date: null, ...frozen(1_020_000_000) },
+  ];
+  const client = makeFakeClient(rows);
+  await dedupCanonical(client);
+  assert.equal(client.assignments['xo-comp'], undefined, 'frozen copy 30% ahead must stay apart');
+  assert.equal(client.assignments['xo-live'], undefined, 'live XO stays its own head');
+  assert.equal(client.assignments['tk-frozen'], 'tk-live', 'frozen copy 2% ahead is still the linked copy');
+});
+
+test('frozen-ahead guard measures against hand-merged live twins too (BTS Sonpub Remix)', async () => {
+  // The frozen 2.867M copy is far ahead of its same-title head (1.6K) but
+  // behind the Japanese-titled 2.873M copy an admin merged into that head.
+  // Splitting it off would count the same recording twice.
+  const rows = [
+    { id: 'sb-head', title: 'Shingeki no Boudan - Sonpub Remix', duration_ms: 242466, is_featured: false,
+      album_id: 'std', primary_artist: 'art1', release_date: D('2018-04-04'), ...live(1_623) },
+    { id: 'sb-jp', title: '進撃の防弾(SONPUB REMIX)', duration_ms: 242466, is_featured: false,
+      album_id: 'jp', primary_artist: 'art1', release_date: D('2018-04-04'), ...live(2_872_987) },
+    { id: 'sb-frozen', title: 'Shingeki no Boudan - Sonpub Remix', duration_ms: 242466, is_featured: false,
+      album_id: 'reissue', primary_artist: 'art1', release_date: D('2020-01-01'), ...frozen(2_867_560) },
+  ];
+  const client = makeFakeClient(rows, [{ alias_id: 'sb-jp', canonical_id: 'sb-head' }]);
+  await dedupCanonical(client);
+  assert.equal(client.assignments['sb-frozen'], 'sb-head', 'frozen copy behind the hand-merged twin stays merged');
+});
+
 test('dedupCanonical respects per-artist frozen threshold (Stray Kids re-recording protected)', async () => {
   const client = makeFakeClient(ROWS);
   await dedupCanonical(client);
