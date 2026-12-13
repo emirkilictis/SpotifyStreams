@@ -1,0 +1,1954 @@
+{
+  "date": "2026-10-28",
+  "applied": true,
+  "reason": "JT profile retained frozen compilation heads after Madonna became a tracked primary artist. Live Spotify reads confirmed matching counters for each old/new pair.",
+  "live_evidence": [
+    {
+      "albumId": "6U4hLkY2ITGsSQ9gekaEYt",
+      "tracks": [
+        {
+          "id": "3BLQrC76YB29r1Z5hNJbti",
+          "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+          "duration_ms": 189693,
+          "track_number": 1,
+          "playCount": 569157356,
+          "artistUris": [
+            "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+            "spotify:artist:31TPClRtHm23RisEBtV3X7",
+            "spotify:artist:5Y5TRrQiqgUO4S36tzjIRZ"
+          ]
+        }
+      ]
+    },
+    {
+      "albumId": "7jgBVzMVZuuhaTG5zQ0Vgk",
+      "tracks": [
+        {
+          "id": "1dDNz8h95Gsu0W4QdxVVln",
+          "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+          "duration_ms": 245080,
+          "track_number": 2,
+          "playCount": 126139463,
+          "artistUris": [
+            "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW"
+          ]
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      "7yQJ4qtW6KCTt8fXLEq0yL",
+      "3BLQrC76YB29r1Z5hNJbti",
+      569157356
+    ],
+    [
+      "24JDanPyCwyWyEelbobIGy",
+      "1dDNz8h95Gsu0W4QdxVVln",
+      126139463
+    ]
+  ],
+  "before": {
+    "songs": [
+      {
+        "id": "05CfsaEpIB7DElz9PjVEoj",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6ZiZQLaH9dGWWM0FlUDnOh",
+        "duration_ms": 189693,
+        "track_number": 44,
+        "created_at": "2026-05-01T12:54:09.309Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "0cAajFkDkvx39c92CH9JeT",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "4HGeBnlLicFOBQZJrgz5P0",
+        "duration_ms": 189693,
+        "track_number": 1,
+        "created_at": "2026-05-01T13:02:30.537Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "0eAjEEt7KMCDBg9Z0P5XsY",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6NXxcW4BbKZ4UgDtAfQhcu",
+        "duration_ms": 189693,
+        "track_number": 5,
+        "created_at": "2026-05-01T12:58:42.902Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "0lfnY1aikWMv0aflU4gTFQ",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "09Y4hWDhf8ggoVAue6uyCd",
+        "duration_ms": 189693,
+        "track_number": 28,
+        "created_at": "2026-05-01T12:57:57.290Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "0lZ3eRoDmQAHXF91mGBjH8",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "5wnnHl6zsfbITLoHmm6yLA",
+        "duration_ms": 189693,
+        "track_number": 23,
+        "created_at": "2026-05-01T12:53:22.050Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "0NeZ8Bhhu3Vt5qCKLdvxpw",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "1Ms3J8LcSCMH29tG5bSKLu",
+        "duration_ms": 245080,
+        "track_number": 2,
+        "created_at": "2026-04-30T20:34:27.361Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "1dDNz8h95Gsu0W4QdxVVln",
+        "is_solo": false
+      },
+      {
+        "id": "0rfmyTurmIZ8PQmiIUhodH",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "1Pb5VYlSv1alXkb44RPAiE",
+        "duration_ms": 189693,
+        "track_number": 37,
+        "created_at": "2026-05-01T13:02:17.326Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "0UFbYUN2EcHHzZsfoT2QKO",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "1lMIuURiJolID2j9HMb1UH",
+        "duration_ms": 246213,
+        "track_number": 31,
+        "created_at": "2026-05-01T13:01:53.960Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "1dDNz8h95Gsu0W4QdxVVln",
+        "is_solo": false
+      },
+      {
+        "id": "0YiEqRwCOMKsDXJ931M16k",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "34BPwxQT56Q45YtJkDaHG2",
+        "duration_ms": 189693,
+        "track_number": 8,
+        "created_at": "2026-05-01T12:55:39.543Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "11A5LukofvJrwZTf5HwPBh",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "1vdhBybbuC0SfDZmITDheG",
+        "duration_ms": 189693,
+        "track_number": 26,
+        "created_at": "2026-05-01T12:51:47.775Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "1dDNz8h95Gsu0W4QdxVVln",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "7jgBVzMVZuuhaTG5zQ0Vgk",
+        "duration_ms": 245080,
+        "track_number": 2,
+        "created_at": "2026-08-29T20:11:31.528Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": null,
+        "is_solo": false
+      },
+      {
+        "id": "1GxJJhLvDfTkfXtZKUAHKf",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "2qdAnvWBfXdH19hNUocIWd",
+        "duration_ms": 189693,
+        "track_number": 3,
+        "created_at": "2026-05-01T12:58:53.386Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "3BLQrC76YB29r1Z5hNJbti",
+        "is_solo": false
+      },
+      {
+        "id": "1l281q9ARoZfk8fcZ19RkI",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "068L87rfsnYmrhwnf4e9eJ",
+        "duration_ms": 189693,
+        "track_number": 8,
+        "created_at": "2026-05-01T13:02:05.335Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "1mxFRbolf5GzV8GCZmKAwH",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "0ri95rfjMQQ1U8agw92VFJ",
+        "duration_ms": 189693,
+        "track_number": 6,
+        "created_at": "2026-05-01T12:57:43.010Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "1O0XtooiwkeQm8d3WyBNny",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "7uMxAt5mNcyZGsSlSVNuNe",
+        "duration_ms": 246213,
+        "track_number": 14,
+        "created_at": "2026-05-01T12:59:57.613Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "1dDNz8h95Gsu0W4QdxVVln",
+        "is_solo": false
+      },
+      {
+        "id": "1oHClQEgDmmbcEx12Kc5nZ",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "43lok9zd7BW5CoYkXZs7S0",
+        "duration_ms": 189693,
+        "track_number": 4,
+        "created_at": "2026-08-29T20:11:30.819Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "3BLQrC76YB29r1Z5hNJbti",
+        "is_solo": false
+      },
+      {
+        "id": "1XRMimL5mv2JZOAkdYYk2L",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "2teXZiPPPCEfmdUi8cu3qA",
+        "duration_ms": 189693,
+        "track_number": 16,
+        "created_at": "2026-05-01T12:58:56.938Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "3BLQrC76YB29r1Z5hNJbti",
+        "is_solo": false
+      },
+      {
+        "id": "24JDanPyCwyWyEelbobIGy",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "0kLyVsGgQmSCggqnv0O2Ly",
+        "duration_ms": 246213,
+        "track_number": 15,
+        "created_at": "2026-05-01T12:59:04.164Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": null,
+        "is_solo": false
+      },
+      {
+        "id": "24k3r06oVjGWgvHlFEZXIe",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "4SmlXSldmr5oeWoObD4oeE",
+        "duration_ms": 189693,
+        "track_number": 8,
+        "created_at": "2026-05-01T13:00:05.461Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "2AZBEueJdpslofFO8ygq7v",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "68bqvi7JvxzZsFbSGQY3Ye",
+        "duration_ms": 189693,
+        "track_number": 37,
+        "created_at": "2026-05-01T12:57:35.895Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "3BLQrC76YB29r1Z5hNJbti",
+        "is_solo": false
+      },
+      {
+        "id": "2BuLQfOpQdKhY11rNCnztW",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "2YMkv56Pi1zRvbEdIA73GN",
+        "duration_ms": 189693,
+        "track_number": 38,
+        "created_at": "2026-05-01T12:59:12.033Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "2H6hhaYjDmxnvpWGfSNd80",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "5FsqG7cet225BSz0skknPQ",
+        "duration_ms": 189693,
+        "track_number": 6,
+        "created_at": "2026-05-01T13:00:42.479Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "2hJgqPFDlzQx3EdrmY7aPX",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "1z1i8hZf6mpNkh6nSYcjnS",
+        "duration_ms": 189693,
+        "track_number": 52,
+        "created_at": "2026-08-29T20:11:25.128Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "3BLQrC76YB29r1Z5hNJbti",
+        "is_solo": false
+      },
+      {
+        "id": "2LzmrhJLk4rB5XPqWREAPO",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "0dmxhYwNd5w0Dmygs1g5l7",
+        "duration_ms": 189693,
+        "track_number": 16,
+        "created_at": "2026-05-01T13:01:00.345Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "2mdjsFIBLyVePwYAKsk2oh",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6gFY4Pe8byFY0gzDBThs6F",
+        "duration_ms": 189693,
+        "track_number": 12,
+        "created_at": "2026-05-01T12:57:49.949Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "2PLQygqulvHmoiLgWgkKQ0",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6jnQ7oPzK6ogefeCIrNyuY",
+        "duration_ms": 189693,
+        "track_number": 25,
+        "created_at": "2026-05-01T12:56:46.861Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "3BLQrC76YB29r1Z5hNJbti",
+        "is_solo": false
+      },
+      {
+        "id": "2WiCEWMxRNo4SAeRgYrBCC",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "0gWoYU040yYh7vrpqfI4dD",
+        "duration_ms": 189693,
+        "track_number": 15,
+        "created_at": "2026-05-01T13:01:34.095Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "335UQshFP56X9ejVjcq3xQ",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "4GkHxuIE7Ptpg44mKUkHDa",
+        "duration_ms": 246213,
+        "track_number": 5,
+        "created_at": "2026-05-01T13:02:01.757Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "24JDanPyCwyWyEelbobIGy",
+        "is_solo": false
+      },
+      {
+        "id": "3BLQrC76YB29r1Z5hNJbti",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6U4hLkY2ITGsSQ9gekaEYt",
+        "duration_ms": 189693,
+        "track_number": 1,
+        "created_at": "2026-04-30T20:34:07.271Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": null,
+        "is_solo": false
+      },
+      {
+        "id": "3G6CvfIQRckKie0XyBh8N1",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "0DkBzYDxC6AkxF4lfT29pq",
+        "duration_ms": 189693,
+        "track_number": 11,
+        "created_at": "2026-05-01T13:00:01.361Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "3jZbcphJdIdE7vtYJAROHS",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "1XpVUwiUfkMK7cUaXXBKoX",
+        "duration_ms": 189693,
+        "track_number": 10,
+        "created_at": "2026-05-01T12:59:31.021Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "3NqesRmheg7csKCmO8ba6Y",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "5JFeBEvuFRwbpGle58N2W7",
+        "duration_ms": 189693,
+        "track_number": 27,
+        "created_at": "2026-05-01T12:54:37.210Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "3OEYxkQf5kmBEgyO3dpzUb",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "63zX7tqViHvsoY2spzTAfJ",
+        "duration_ms": 189693,
+        "track_number": 10,
+        "created_at": "2026-05-01T13:00:35.094Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "3RTUNrMRyaod4uKCAKEXaJ",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "1xgz4qewnw3mApcrGSOSbT",
+        "duration_ms": 246213,
+        "track_number": 3,
+        "created_at": "2026-05-01T12:58:46.611Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "24JDanPyCwyWyEelbobIGy",
+        "is_solo": false
+      },
+      {
+        "id": "3xBwtEC6mkMhhwKiPV3GBK",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "3SRpU329ZUthtY6UwsnsMr",
+        "duration_ms": 189693,
+        "track_number": 8,
+        "created_at": "2026-05-01T13:01:46.394Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "42LFAr3RuPMUzCcJLTqe13",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "72Qrq68Rk8eZUAS0NJw9rq",
+        "duration_ms": 189693,
+        "track_number": 10,
+        "created_at": "2026-05-01T13:01:30.528Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "48lh7z1dd5FrHYxhXrRPAW",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "16QIzOxqe6Dz431nFFw4kA",
+        "duration_ms": 189693,
+        "track_number": 19,
+        "created_at": "2026-05-01T13:02:13.165Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "4G5S9dwawjo0xoZ8PoXiMM",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6iRQybHbwBiQBjoMugT4oK",
+        "duration_ms": 189693,
+        "track_number": 14,
+        "created_at": "2026-05-01T13:00:56.788Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "4GjkymX50F6DR8If1eolmN",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "1JlrRDB9vMlAw8g386Vdsn",
+        "duration_ms": 246213,
+        "track_number": 48,
+        "created_at": "2026-05-01T12:58:11.184Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "24JDanPyCwyWyEelbobIGy",
+        "is_solo": false
+      },
+      {
+        "id": "4hZD8HbRWoJGODnMwarHyT",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "7oZniU0WkDZrsnCeSFPlVS",
+        "duration_ms": 189693,
+        "track_number": 8,
+        "created_at": "2026-05-01T12:58:34.513Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "4QcbqI6wdcOKRgMvEG3srx",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "3o7icQWrFhr4bU3xaAQcxf",
+        "duration_ms": 246213,
+        "track_number": 12,
+        "created_at": "2026-05-01T13:01:23.645Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "24JDanPyCwyWyEelbobIGy",
+        "is_solo": false
+      },
+      {
+        "id": "4tyqIBzXtmZ3Rlw8AvFgXH",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6fh0GD5YFyJam4lttHK0pN",
+        "duration_ms": 189693,
+        "track_number": 2,
+        "created_at": "2026-05-01T13:01:20.245Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "4XJlnYaGEWNvRgJ3R5emaX",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "4MAfRxw25lLmVPUiEsGdYP",
+        "duration_ms": 189693,
+        "track_number": 10,
+        "created_at": "2026-05-01T13:01:26.997Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "4zx9SfrRpB0LaK0b5TGO3Y",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "7tP2YVPFLEerZOvQAzDV6M",
+        "duration_ms": 189693,
+        "track_number": 19,
+        "created_at": "2026-05-01T12:52:50.801Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "51ceegeWmD5lSKq1IfZ9pR",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "28Ts8e6rqdmSPH6itDV4KP",
+        "duration_ms": 189693,
+        "track_number": 4,
+        "created_at": "2026-04-30T20:34:15.829Z",
+        "is_featured": false,
+        "primary_artist": "spotify:artist:6tbjWDEIzxoDsBA1FuhfPW",
+        "canonical_id": "3BLQrC76YB29r1Z5hNJbti",
+        "is_solo": false
+      },
+      {
+        "id": "54qUBAWQhsm7tZgMu6GA4o",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "23mneGQDMDzgFm4T8JJ8L1",
+        "duration_ms": 189693,
+        "track_number": 6,
+        "created_at": "2026-05-01T12:59:19.656Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "58YdNF9BU5cAFxtOfZCkev",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "2slSitvimbkauBFNgTO28T",
+        "duration_ms": 189693,
+        "track_number": 33,
+        "created_at": "2026-05-01T12:54:05.836Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "59fEHk43GT4FFYEmQIhmgI",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "5Ta324RAkMP7K46l8xkeUB",
+        "duration_ms": 189693,
+        "track_number": 1,
+        "created_at": "2026-05-01T13:01:07.675Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "5Ksaq4DqaZcOsc1kXtlbqQ",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "5vT1zQZZuQrzdk96fFXeqK",
+        "duration_ms": 189693,
+        "track_number": 2,
+        "created_at": "2026-05-01T13:00:53.161Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "5lv1BYHNwPGOpg7FJe05W1",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "0tB6sV5ob868bgu6B7zZBP",
+        "duration_ms": 246213,
+        "track_number": 5,
+        "created_at": "2026-05-01T13:02:09.028Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "24JDanPyCwyWyEelbobIGy",
+        "is_solo": false
+      },
+      {
+        "id": "5NzUDOiXTYFHIbHp6Ki0zM",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6WOU1Nf60eqlhkhPRHgj9S",
+        "duration_ms": 189693,
+        "track_number": 7,
+        "created_at": "2026-05-01T13:00:45.939Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "5SHZMPSZUwHw24ultLnluc",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "4cjjckMV2kX28XITal8rxB",
+        "duration_ms": 246213,
+        "track_number": 16,
+        "created_at": "2026-05-01T12:58:24.638Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "24JDanPyCwyWyEelbobIGy",
+        "is_solo": false
+      },
+      {
+        "id": "5VP8KdNhTe5k8NJif4K48L",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "4lcyjiu1Sgkwq5vKkFou8Q",
+        "duration_ms": 189693,
+        "track_number": 8,
+        "created_at": "2026-05-01T12:56:32.911Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "67In45fEpPrUx86Il6Kq34",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "3WWkVmgcuSsh9Qqg1zQXCZ",
+        "duration_ms": 189693,
+        "track_number": 22,
+        "created_at": "2026-05-01T13:01:50.280Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "68LQah2x7p6MYseatVsj7L",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "album_id": "4oAateBZrflcxf6GqOdUKH",
+        "duration_ms": 246213,
+        "track_number": 24,
+        "created_at": "2026-05-01T12:57:46.560Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "24JDanPyCwyWyEelbobIGy",
+        "is_solo": false
+      },
+      {
+        "id": "6AlyXzpVlYd2YYt2IRqi3u",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "7EvcEKbdOJxySf1brx3B1l",
+        "duration_ms": 189693,
+        "track_number": 30,
+        "created_at": "2026-05-01T13:00:49.645Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "6DInZ7vFY5yIDkFw7XaKQ9",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "560YGC9o2ccVCwjbTK1RIG",
+        "duration_ms": 189693,
+        "track_number": 6,
+        "created_at": "2026-05-01T13:01:17.562Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "6FFn1UZ2JtWYAs4q0jsorN",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "7akG4VvDeJK1FjfzmYrJaD",
+        "duration_ms": 189693,
+        "track_number": 6,
+        "created_at": "2026-05-01T12:54:44.361Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "6R4QkD6GNAdaZcaaPYz92D",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "3EVh7uo9Pk2fMjlp5AwtL3",
+        "duration_ms": 189693,
+        "track_number": 5,
+        "created_at": "2026-05-01T13:00:27.929Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "6RoY9lLxycvfdOOcwQgHvB",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "0ZruvgBKGrwVYwYa7Ocxac",
+        "duration_ms": 189693,
+        "track_number": 31,
+        "created_at": "2026-05-01T13:01:58.035Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "6uHhPUMMMyJY6dyTFdHCdX",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "4Y7BTzenhZNsPoS5A3o7W8",
+        "duration_ms": 189693,
+        "track_number": 1,
+        "created_at": "2026-05-01T12:59:38.676Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "7ivhpMg67Q6MDwZb6iogLJ",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "5CQqDIpYpveX9kBQgu3vde",
+        "duration_ms": 189693,
+        "track_number": 3,
+        "created_at": "2026-05-01T13:01:14.789Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "7L1PLir3ACyhM02CpWhwRV",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "5GaIAjcQ7dS7qTDq55jug4",
+        "duration_ms": 189693,
+        "track_number": 31,
+        "created_at": "2026-05-01T12:59:53.790Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "7MsVLwY8iglAG1Izplg0ST",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "4VVYfPeMcg6nst8pzNVmVr",
+        "duration_ms": 189693,
+        "track_number": 8,
+        "created_at": "2026-05-01T12:58:21.794Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "7viKluL2vrG3mhxaIootVM",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "4fFU5vcl6mEuHgbA4xUFWU",
+        "duration_ms": 189693,
+        "track_number": 5,
+        "created_at": "2026-05-01T13:01:04.311Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "is_solo": false
+      },
+      {
+        "id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "album_id": "6rUYFVeZl5rExNNV8seV98",
+        "duration_ms": 189693,
+        "track_number": 41,
+        "created_at": "2026-05-01T12:58:07.674Z",
+        "is_featured": true,
+        "primary_artist": "spotify:artist:0LyfQWJT6nXafLPZqxe9Of",
+        "canonical_id": null,
+        "is_solo": false
+      }
+    ],
+    "manual_merges": [],
+    "links": [],
+    "pins": [],
+    "snapshots": [
+      {
+        "song_id": "05CfsaEpIB7DElz9PjVEoj",
+        "n": "3",
+        "sum": "1523264187",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      },
+      {
+        "song_id": "0cAajFkDkvx39c92CH9JeT",
+        "n": "3",
+        "sum": "1523621092",
+        "first": "2026-05-01",
+        "last": "2026-06-13"
+      },
+      {
+        "song_id": "0eAjEEt7KMCDBg9Z0P5XsY",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0lfnY1aikWMv0aflU4gTFQ",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0lZ3eRoDmQAHXF91mGBjH8",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0NeZ8Bhhu3Vt5qCKLdvxpw",
+        "n": "152",
+        "sum": "16945711152",
+        "first": "2026-04-30",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "0rfmyTurmIZ8PQmiIUhodH",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0UFbYUN2EcHHzZsfoT2QKO",
+        "n": "140",
+        "sum": "15710738500",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "0YiEqRwCOMKsDXJ931M16k",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "11A5LukofvJrwZTf5HwPBh",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "1dDNz8h95Gsu0W4QdxVVln",
+        "n": "57",
+        "sum": "6849590274",
+        "first": "2026-08-29",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1GxJJhLvDfTkfXtZKUAHKf",
+        "n": "141",
+        "sum": "76198216470",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1l281q9ARoZfk8fcZ19RkI",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "1mxFRbolf5GzV8GCZmKAwH",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "1O0XtooiwkeQm8d3WyBNny",
+        "n": "5",
+        "sum": "524304554",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1oHClQEgDmmbcEx12Kc5nZ",
+        "n": "58",
+        "sum": "32308171810",
+        "first": "2026-08-29",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1XRMimL5mv2JZOAkdYYk2L",
+        "n": "7",
+        "sum": "3761087150",
+        "first": "2026-05-01",
+        "last": "2026-09-16"
+      },
+      {
+        "song_id": "24JDanPyCwyWyEelbobIGy",
+        "n": "3",
+        "sum": "296609918",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      },
+      {
+        "song_id": "24k3r06oVjGWgvHlFEZXIe",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2AZBEueJdpslofFO8ygq7v",
+        "n": "5",
+        "sum": "2609668202",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "2BuLQfOpQdKhY11rNCnztW",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2H6hhaYjDmxnvpWGfSNd80",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2hJgqPFDlzQx3EdrmY7aPX",
+        "n": "57",
+        "sum": "31747825266",
+        "first": "2026-08-29",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "2LzmrhJLk4rB5XPqWREAPO",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2mdjsFIBLyVePwYAKsk2oh",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2PLQygqulvHmoiLgWgkKQ0",
+        "n": "17",
+        "sum": "9502743456",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "2WiCEWMxRNo4SAeRgYrBCC",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "335UQshFP56X9ejVjcq3xQ",
+        "n": "3",
+        "sum": "296609918",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      },
+      {
+        "song_id": "3BLQrC76YB29r1Z5hNJbti",
+        "n": "156",
+        "sum": "83991721475",
+        "first": "2026-04-30",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "3G6CvfIQRckKie0XyBh8N1",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3jZbcphJdIdE7vtYJAROHS",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3NqesRmheg7csKCmO8ba6Y",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3OEYxkQf5kmBEgyO3dpzUb",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3RTUNrMRyaod4uKCAKEXaJ",
+        "n": "3",
+        "sum": "296739370",
+        "first": "2026-05-01",
+        "last": "2026-06-13"
+      },
+      {
+        "song_id": "3xBwtEC6mkMhhwKiPV3GBK",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "42LFAr3RuPMUzCcJLTqe13",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "48lh7z1dd5FrHYxhXrRPAW",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4G5S9dwawjo0xoZ8PoXiMM",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4GjkymX50F6DR8If1eolmN",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4hZD8HbRWoJGODnMwarHyT",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4QcbqI6wdcOKRgMvEG3srx",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4tyqIBzXtmZ3Rlw8AvFgXH",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4XJlnYaGEWNvRgJ3R5emaX",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4zx9SfrRpB0LaK0b5TGO3Y",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "51ceegeWmD5lSKq1IfZ9pR",
+        "n": "155",
+        "sum": "83438697196",
+        "first": "2026-04-30",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "54qUBAWQhsm7tZgMu6GA4o",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "58YdNF9BU5cAFxtOfZCkev",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "59fEHk43GT4FFYEmQIhmgI",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5Ksaq4DqaZcOsc1kXtlbqQ",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5lv1BYHNwPGOpg7FJe05W1",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5NzUDOiXTYFHIbHp6Ki0zM",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5SHZMPSZUwHw24ultLnluc",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5VP8KdNhTe5k8NJif4K48L",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "67In45fEpPrUx86Il6Kq34",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "68LQah2x7p6MYseatVsj7L",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6AlyXzpVlYd2YYt2IRqi3u",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6DInZ7vFY5yIDkFw7XaKQ9",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6FFn1UZ2JtWYAs4q0jsorN",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6R4QkD6GNAdaZcaaPYz92D",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6RoY9lLxycvfdOOcwQgHvB",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6uHhPUMMMyJY6dyTFdHCdX",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7ivhpMg67Q6MDwZb6iogLJ",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7L1PLir3ACyhM02CpWhwRV",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7MsVLwY8iglAG1Izplg0ST",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7viKluL2vrG3mhxaIootVM",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "n": "3",
+        "sum": "1523264187",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      }
+    ],
+    "jt": {
+      "total": "19434051401",
+      "daily": "8658201",
+      "songs": 262
+    },
+    "madonna": {
+      "total": "12811797515",
+      "daily": "6575744",
+      "songs": 963
+    }
+  },
+  "merged": 54,
+  "linked": 2,
+  "pinned": 2,
+  "after": {
+    "jt": {
+      "total": "19510546388",
+      "daily": "9246318",
+      "songs": 262
+    },
+    "madonna": {
+      "total": "12811797515",
+      "daily": "6575744",
+      "songs": 963
+    },
+    "snapshots": [
+      {
+        "song_id": "05CfsaEpIB7DElz9PjVEoj",
+        "n": "3",
+        "sum": "1523264187",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      },
+      {
+        "song_id": "0cAajFkDkvx39c92CH9JeT",
+        "n": "3",
+        "sum": "1523621092",
+        "first": "2026-05-01",
+        "last": "2026-06-13"
+      },
+      {
+        "song_id": "0eAjEEt7KMCDBg9Z0P5XsY",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0lfnY1aikWMv0aflU4gTFQ",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0lZ3eRoDmQAHXF91mGBjH8",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0NeZ8Bhhu3Vt5qCKLdvxpw",
+        "n": "152",
+        "sum": "16945711152",
+        "first": "2026-04-30",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "0rfmyTurmIZ8PQmiIUhodH",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "0UFbYUN2EcHHzZsfoT2QKO",
+        "n": "140",
+        "sum": "15710738500",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "0YiEqRwCOMKsDXJ931M16k",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "11A5LukofvJrwZTf5HwPBh",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "1dDNz8h95Gsu0W4QdxVVln",
+        "n": "57",
+        "sum": "6849590274",
+        "first": "2026-08-29",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1GxJJhLvDfTkfXtZKUAHKf",
+        "n": "141",
+        "sum": "76198216470",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1l281q9ARoZfk8fcZ19RkI",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "1mxFRbolf5GzV8GCZmKAwH",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "1O0XtooiwkeQm8d3WyBNny",
+        "n": "5",
+        "sum": "524304554",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1oHClQEgDmmbcEx12Kc5nZ",
+        "n": "58",
+        "sum": "32308171810",
+        "first": "2026-08-29",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "1XRMimL5mv2JZOAkdYYk2L",
+        "n": "7",
+        "sum": "3761087150",
+        "first": "2026-05-01",
+        "last": "2026-09-16"
+      },
+      {
+        "song_id": "24JDanPyCwyWyEelbobIGy",
+        "n": "3",
+        "sum": "296609918",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      },
+      {
+        "song_id": "24k3r06oVjGWgvHlFEZXIe",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2AZBEueJdpslofFO8ygq7v",
+        "n": "5",
+        "sum": "2609668202",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "2BuLQfOpQdKhY11rNCnztW",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2H6hhaYjDmxnvpWGfSNd80",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2hJgqPFDlzQx3EdrmY7aPX",
+        "n": "57",
+        "sum": "31747825266",
+        "first": "2026-08-29",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "2LzmrhJLk4rB5XPqWREAPO",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2mdjsFIBLyVePwYAKsk2oh",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "2PLQygqulvHmoiLgWgkKQ0",
+        "n": "17",
+        "sum": "9502743456",
+        "first": "2026-05-01",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "2WiCEWMxRNo4SAeRgYrBCC",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "335UQshFP56X9ejVjcq3xQ",
+        "n": "3",
+        "sum": "296609918",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      },
+      {
+        "song_id": "3BLQrC76YB29r1Z5hNJbti",
+        "n": "156",
+        "sum": "83991721475",
+        "first": "2026-04-30",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "3G6CvfIQRckKie0XyBh8N1",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3jZbcphJdIdE7vtYJAROHS",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3NqesRmheg7csKCmO8ba6Y",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3OEYxkQf5kmBEgyO3dpzUb",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "3RTUNrMRyaod4uKCAKEXaJ",
+        "n": "3",
+        "sum": "296739370",
+        "first": "2026-05-01",
+        "last": "2026-06-13"
+      },
+      {
+        "song_id": "3xBwtEC6mkMhhwKiPV3GBK",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "42LFAr3RuPMUzCcJLTqe13",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "48lh7z1dd5FrHYxhXrRPAW",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4G5S9dwawjo0xoZ8PoXiMM",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4GjkymX50F6DR8If1eolmN",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4hZD8HbRWoJGODnMwarHyT",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4QcbqI6wdcOKRgMvEG3srx",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4tyqIBzXtmZ3Rlw8AvFgXH",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4XJlnYaGEWNvRgJ3R5emaX",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "4zx9SfrRpB0LaK0b5TGO3Y",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "51ceegeWmD5lSKq1IfZ9pR",
+        "n": "155",
+        "sum": "83438697196",
+        "first": "2026-04-30",
+        "last": "2026-10-27"
+      },
+      {
+        "song_id": "54qUBAWQhsm7tZgMu6GA4o",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "58YdNF9BU5cAFxtOfZCkev",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "59fEHk43GT4FFYEmQIhmgI",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5Ksaq4DqaZcOsc1kXtlbqQ",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5lv1BYHNwPGOpg7FJe05W1",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5NzUDOiXTYFHIbHp6Ki0zM",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5SHZMPSZUwHw24ultLnluc",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "5VP8KdNhTe5k8NJif4K48L",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "67In45fEpPrUx86Il6Kq34",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "68LQah2x7p6MYseatVsj7L",
+        "n": "2",
+        "sum": "195184197",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6AlyXzpVlYd2YYt2IRqi3u",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6DInZ7vFY5yIDkFw7XaKQ9",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6FFn1UZ2JtWYAs4q0jsorN",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6R4QkD6GNAdaZcaaPYz92D",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6RoY9lLxycvfdOOcwQgHvB",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "6uHhPUMMMyJY6dyTFdHCdX",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7ivhpMg67Q6MDwZb6iogLJ",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7L1PLir3ACyhM02CpWhwRV",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7MsVLwY8iglAG1Izplg0ST",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7viKluL2vrG3mhxaIootVM",
+        "n": "2",
+        "sum": "1006374433",
+        "first": "2026-05-01",
+        "last": "2026-05-08"
+      },
+      {
+        "song_id": "7yQJ4qtW6KCTt8fXLEq0yL",
+        "n": "3",
+        "sum": "1523264187",
+        "first": "2026-05-01",
+        "last": "2026-06-11"
+      }
+    ],
+    "recordings": [
+      {
+        "id": "1dDNz8h95Gsu0W4QdxVVln",
+        "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+        "recorded_date": "2026-10-27",
+        "cumulative": "126139463",
+        "daily_gain": "207749"
+      },
+      {
+        "id": "3BLQrC76YB29r1Z5hNJbti",
+        "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+        "recorded_date": "2026-10-27",
+        "cumulative": "569157356",
+        "daily_gain": "380368"
+      }
+    ]
+  },
+  "deployment": {
+    "commit": "b55997f472cd5cac6e58ca0eeaa821cf254bce59",
+    "deploy_id": "dep-dbgjjaec6qcc739do6ig",
+    "status": "live"
+  },
+  "validation": {
+    "offline_tests": {
+      "passed": 96,
+      "skipped": 3
+    },
+    "database_regressions": {
+      "passed": 4
+    },
+    "ci_audit": "Existing deepmerge/puppeteer-extra dependencies reported four low severity vulnerabilities; application tests passed."
+  },
+  "live_song_list_verified": [
+    {
+      "id": "3BLQrC76YB29r1Z5hNJbti",
+      "title": "4 Minutes (feat. Justin Timberlake & Timbaland)",
+      "is_featured": true,
+      "is_solo": false,
+      "duration_ms": 189693,
+      "album_id": "6U4hLkY2ITGsSQ9gekaEYt",
+      "album_title": "4 Minutes (feat. Justin Timberlake and Timbaland) [Remixes]",
+      "release_date": "2008-04-11T00:00:00.000Z",
+      "album_cover_url": "https://i.scdn.co/image/ab67616d00001e02e99de100cbe9873b7837dba3",
+      "recorded_date": "2026-10-27T00:00:00.000Z",
+      "cumulative": "569157356",
+      "daily_gain": "380368",
+      "daily_avg_7d": "390524",
+      "real_daily_change": "0",
+      "prev_daily_gain": "323796",
+      "removed_streams": null,
+      "removed_on": null
+    },
+    {
+      "id": "1dDNz8h95Gsu0W4QdxVVln",
+      "title": "4 Minutes (feat. Justin Timberlake and Timbaland)",
+      "is_featured": true,
+      "is_solo": false,
+      "duration_ms": 245080,
+      "album_id": "7jgBVzMVZuuhaTG5zQ0Vgk",
+      "album_title": "Hard Candy",
+      "release_date": "2008-04-19T00:00:00.000Z",
+      "album_cover_url": "https://i.scdn.co/image/ab67616d00001e020254cb69386bd62f83f90c6b",
+      "recorded_date": "2026-10-27T00:00:00.000Z",
+      "cumulative": "126139463",
+      "daily_gain": "207749",
+      "daily_avg_7d": "201935",
+      "real_daily_change": "0",
+      "prev_daily_gain": "172524",
+      "removed_streams": null,
+      "removed_on": null
+    }
+  ],
+  "production_verification": {
+    "jt": {
+      "total_streams": "19458703926",
+      "lead_streams": "15588024382",
+      "feat_streams": "3870679544",
+      "solo_streams": "9457744959",
+      "daily_gain": "9246318",
+      "lead_daily_gain": "6983183",
+      "solo_daily_gain": "4072630",
+      "feat_daily_gain": "2263135",
+      "daily_avg_7d": "9519417",
+      "total_songs": 261,
+      "snapshot_loading": false,
+      "target_snapshot_date": "2026-10-27",
+      "last_update": "2026-10-27",
+      "removed_streams": 0,
+      "removed_on": null
+    },
+    "madonna": {
+      "total_streams": "12811797515",
+      "lead_streams": "11162357848",
+      "feat_streams": "1649439667",
+      "solo_streams": "9078353111",
+      "daily_gain": "6575744",
+      "lead_daily_gain": "5973085",
+      "solo_daily_gain": "4700657",
+      "feat_daily_gain": "602659",
+      "daily_avg_7d": "6928572",
+      "total_songs": 963,
+      "snapshot_loading": false,
+      "target_snapshot_date": "2026-10-27",
+      "last_update": "2026-10-27",
+      "removed_streams": 0,
+      "removed_on": null
+    },
+    "latest_history": {
+      "short": [
+        {
+          "recorded_date": "2026-10-25",
+          "cumulative": "568453192",
+          "daily_gain": "389508"
+        },
+        {
+          "recorded_date": "2026-10-26",
+          "cumulative": "568776988",
+          "daily_gain": "323796"
+        },
+        {
+          "recorded_date": "2026-10-27",
+          "cumulative": "569157356",
+          "daily_gain": "380368"
+        }
+      ],
+      "long": [
+        {
+          "recorded_date": "2026-10-25",
+          "cumulative": "125759190",
+          "daily_gain": "209142"
+        },
+        {
+          "recorded_date": "2026-10-26",
+          "cumulative": "125931714",
+          "daily_gain": "172524"
+        },
+        {
+          "recorded_date": "2026-10-27",
+          "cumulative": "126139463",
+          "daily_gain": "207749"
+        }
+      ]
+    },
+    "daily_gain_restored": 588117,
+    "total_streams_restored": 76494987,
+    "madonna_total_unchanged": true,
+    "runtime_errors": 0
+  },
+  "chart_snapshot": {
+    "refreshed": true,
+    "seconds": 64
+  }
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1608" height="258" viewBox="0 0 536 86">
+  <title>Everything I Thought It Was</title>
+  <defs>
+    <!-- Condensed lettering on a 17 × 38 grid -->
+    <path id="E" d="M0 0H17V7H4V15H15V22H4V31H17V38H0Z"/>
+    <path id="V" d="M0 0H4V16L8.5 28 13 16V0H17V18L10 38H7L0 18Z"/>
+    <path id="R" fill-rule="evenodd" d="M0 0H15L17 2V20L15 22H12L17 33V38H13V34L8 22H4V38H0ZM4 7V15H13V7Z"/>
+    <path id="Y" d="M0 0H4V12L8.5 17 13 12V0H17V15L10.5 23V38H6.5V23L0 15Z"/>
+    <path id="T" d="M0 0H17V7H10.5V38H6.5V7H0Z"/>
+    <path id="H" d="M0 0H4V15H13V0H17V38H13V22H4V38H0Z"/>
+    <path id="I" d="M0 0H17V7H10.5V31H17V38H0V31H6.5V7H0Z"/>
+    <path id="N" d="M0 0H4L13 23V0H17V38H13L4 15V38H0Z"/>
+    <path id="G" d="M2 0H15L17 2V11H13V7H4V31H13V22H9V15H17V36L15 38H2L0 36V2Z"/>
+    <path id="O" fill-rule="evenodd" d="M2 0H15L17 2V36L15 38H2L0 36V2ZM4 7V31H13V7Z"/>
+    <path id="U" d="M0 0H4V31H13V0H17V35L14 38H3L0 35Z"/>
+    <path id="W" d="M0 0H3.5V30L7 26V0H10V26L13.5 30V0H17V34L14 38H12L8.5 34 5 38H3L0 34Z"/>
+    <path id="A" d="M0 38V29L6.5 15V0H10.5V15L17 29V38H13V34H4V38ZM6 27H11L8.5 21Z" fill-rule="evenodd"/>
+    <path id="S" d="M2 0H15L17 2V12H13V7H4V15H15L17 17V36L15 38H2L0 36V26H4V31H13V22H2L0 20V2Z"/>
+  </defs>
+  <g fill="#fff200" transform="translate(0 2)">
+    <use xlink:href="#E" x="0"/>
+    <use xlink:href="#V" x="21"/>
+    <use xlink:href="#E" x="42"/>
+    <use xlink:href="#R" x="63"/>
+    <use xlink:href="#Y" x="84"/>
+    <use xlink:href="#T" x="105"/>
+    <use xlink:href="#H" x="126"/>
+    <use xlink:href="#I" x="147"/>
+    <use xlink:href="#N" x="168"/>
+    <use xlink:href="#G" x="189"/>
+    <use xlink:href="#I" x="224"/>
+  </g>
+  <g fill="#fff200" transform="translate(0 45)">
+    <use xlink:href="#T" x="0"/>
+    <use xlink:href="#H" x="21"/>
+    <use xlink:href="#O" x="42"/>
+    <use xlink:href="#U" x="63"/>
+    <use xlink:href="#G" x="84"/>
+    <use xlink:href="#H" x="105"/>
+    <use xlink:href="#T" x="126"/>
+    <use xlink:href="#I" x="161"/>
+    <use xlink:href="#T" x="182"/>
+    <use xlink:href="#W" x="217"/>
+    <use xlink:href="#A" x="238"/>
+    <use xlink:href="#S" x="259"/>
+  </g>
+</svg>

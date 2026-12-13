@@ -2558,12 +2558,12 @@ function applyCardTheme(el, theme) {
 // picking Noir on an era card doesn't repaint every other card.
 const JT_ERAS = {
   justified: { name: 'Justified', year: '2002', page: '#0b0e14', accent: '#a9c8e6', swatchBg: '#3e5470' },
-  fsls:      { name: 'FutureSex/LoveSounds', year: '2006', page: '#f3f1ec', accent: '#c8102e', swatchBg: '#f3f1ec', light: true },
+  fsls:      { name: 'FutureSex/LoveSounds', year: '2006', page: '#101012', accent: '#ff5668', swatchBg: '#1c1c20' },
   tte1:      { name: 'The 20/20 Experience', year: '2013', page: '#070707', accent: '#f2f2f2', swatchBg: '#070707' },
   tte2:      { name: 'The 20/20 Experience', year: '2013', page: '#080705', accent: '#d9b86c', swatchBg: '#080705' },
   ttec:      { name: 'The 20/20 Experience', year: '2013', page: '#080705', accent: '#e2c27d', swatchBg: '#2a2214' },
   motw:      { name: 'Man of the Woods', year: '2018', page: '#ec6524', accent: '#c4501a', swatchBg: '#ec6524', light: true },
-  eitiw:     { name: 'Everything I Thought It Was', year: '2024', page: '#100c0e', accent: '#f2b28c', swatchBg: '#9a5a6c' },
+  eitiw:     { name: 'Everything I Thought It Was', year: '2024', page: '#100e11', accent: '#fff200', swatchBg: '#913e26' },
 };
 
 // Beyoncé's eras, from the covers: the diamond top on ice blue (Dangerously
@@ -2969,9 +2969,12 @@ async function openDailyCard() {
         const split = String(title || '').match(/^(.*?)\s*[([]([^)\]]+)[)\]]\s*$/);
         const eraName = split ? split[1] : albumName;
         const eraEdition = split ? `<div class="dc-edition">${esc(split[2])}</div>` : '';
-        const albumLine = `<div class="dc-album dc-era-album">${esc(eraName)}</div>`;
+        const eraTitle = dailyCardEraKey === 'eitiw'
+          ? `<img src="/images/eitiw.svg" alt="${esc(eraName)}">`
+          : esc(eraName);
+        const albumLine = `<div class="dc-album dc-era-album">${eraTitle}</div>`;
         // FSLS keeps the cover's lockup: JUSTIN TIMBERLAKE over the album name.
-        eraHead = dailyCardEraKey === 'fsls'
+        eraHead = dailyCardEraKey === 'fsls' || dailyCardEraKey === 'eitiw'
           ? `${artistLockup}${albumLine}${eraEdition}`
           : `${albumLine}${artistLockup}${eraEdition}`;
       }
