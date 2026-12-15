@@ -11,7 +11,7 @@ concurrency:
 jobs:
   compact:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: services/web-dashboard
@@ -27,4 +27,11 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DB_SSL_CA: ${{ secrets.DB_SSL_CA }}
-        run: node scripts/stream-retention.js --apply
+        run: |
+          for attempt in {1..8}; do
+            result=$(node scripts/stream-retention.js --apply) || exit $?
+            printf '%s\n' "$result"
+            if [[ "$result" != *"deferred"* ]]; then exit 0; fi
+            if [[ "$attempt" != 8 ]]; then sleep 240; fi
+          done
+          exit 1
