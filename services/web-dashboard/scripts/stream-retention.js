@@ -11,10 +11,21 @@ const sizeSQL = `SELECT pg_database_size(current_database()) AS total,
   COALESCE(pg_total_relation_size(to_regclass('public.chart_daily_streams')),0) AS retired`;
 
 async function compact(db, { apply = false, retireCharts = false } = {}) {
+  const { rows: [initial] } = await db.query(sizeSQL);
+  if (Number(initial.total) < triggerBytes && !retireCharts) {
+    return { bytes: Number(initial.total), action: 'below threshold' };
+  }
   await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
   try {
-    await db.query("SET LOCAL lock_timeout = '3s'; SET LOCAL statement_timeout = '240s'");
+    await db.query("SET LOCAL lock_timeout = '3s'; SET LOCAL statement_timeout = '240s'; SET LOCAL max_parallel_workers_per_gather = 0");
     if (apply) {
+      const { rows: [scraper] } = await db.query(
+        "SELECT status, updated_at FROM scraper_status WHERE id=1");
+      if (scraper?.status && scraper.status !== 'idle'
+          && Date.now() - new Date(scraper.updated_at).getTime() < 60 * 60 * 1000) {
+        await db.query('ROLLBACK');
+        return { bytes: Number(initial.total), action: 'deferred while scraper is active' };
+      }
       // Freeze the classification and observations while replacing table contents.
       await db.query(`LOCK TABLE public.songs, public.albums, public.tracked_artists,
         public.extra_scrape_albums, public.extra_artist_songs, public.album_extra_tracks,
@@ -77,6 +88,9 @@ async function compact(db, { apply = false, retireCharts = false } = {}) {
     return { removed: remove, ...(await db.query(sizeSQL)).rows[0] };
   } catch (error) {
     await db.query('ROLLBACK').catch(() => {});
+    if (error.code === '55P03' && apply) {
+      return { bytes: Number(initial.total), action: 'deferred because database is busy' };
+    }
     throw error;
   }
 }

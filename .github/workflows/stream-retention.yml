@@ -9,7 +9,7 @@ concurrency:
   group: stream-retention
   cancel-in-progress: false
 jobs:
-  measure:
+  compact:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -23,8 +23,8 @@ jobs:
           cache: npm
           cache-dependency-path: services/web-dashboard/package-lock.json
       - run: npm ci --ignore-scripts
-      - name: Measure database and report retention capacity
+      - name: Measure and compact eligible stream history
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DB_SSL_CA: ${{ secrets.DB_SSL_CA }}
-        run: node scripts/stream-retention.js
+        run: node scripts/stream-retention.js --apply
