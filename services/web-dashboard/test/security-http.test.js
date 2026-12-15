@@ -48,7 +48,7 @@ before(async () => {
       : name === './lib/security' ? { ...security, securityConfig: () => security.securityConfig(env), proxyTrust: () => 0 }
       : name === './lib/database' ? { databaseConfig: () => localRequire(name).databaseConfig(env) }
       : localRequire(name),
-    __dirname: path.dirname(filename), process: { env, on() {}, uptime: () => 0 },
+    __dirname: path.dirname(filename), process: { env, once() {}, on() {}, uptime: () => 0 },
     console: { log() {}, warn() {}, error() {} }, setTimeout, clearTimeout,
     setInterval, clearInterval, Buffer, URL, AbortController, fetch,
   };

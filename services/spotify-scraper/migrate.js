@@ -12,6 +12,8 @@ async function migrate() {
   const client = await pool.connect();
   try {
     for (const f of files) {
+      // Historical DDL is retained for restore tests only. Never recreate the retired copy.
+      if (f === '029_chart_daily_streams.sql') continue;
       const sql = fs.readFileSync(path.join(dir, f), 'utf8');
       console.log(`[migrate] Applying ${f}...`);
       await client.query('BEGIN');

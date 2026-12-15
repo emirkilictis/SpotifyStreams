@@ -208,33 +208,15 @@ test('selectedSnapshotState waits for the artist completion stamp', () => {
   assert.equal(snapshotDay('2026-09-29T00:00:00.000Z'), '2026-09-29');
 });
 
-test('aiChartRow renders daily and weekly chart-history labels', () => {
-  const { aiChartRow, escHtml, formatNumber } = loadAppFunctions(['aiChartRow', 'escHtml', 'formatNumber']);
-  const base = {
-    rank: 4,
-    title: 'Rewind',
-    artist_name: 'Vaelis',
-    subtitle: 'Rewind (Deluxe)',
-    streams: 2355,
-    previous_rank: 2,
-    periods_on_chart: 7,
-    peak_rank: 1,
-    periods_at_peak: 3,
-  };
-  const weekly = aiChartRow(base, 'songs', 'weekly');
-  assert.match(weekly, />LW</);
-  assert.match(weekly, />Weeks</);
-  assert.match(weekly, />Weeks @ peak</);
-  assert.match(weekly, />2,355</);
-
-  const daily = aiChartRow({ ...base, previous_rank: null, periods_on_chart: 1 }, 'songs', 'daily');
-  assert.match(daily, />YD</);
-  assert.match(daily, />Days</);
-  assert.match(daily, />NEW</);
-
-  const pending = aiChartRow(base, 'songs', 'weekly', false);
-  assert.match(pending, />…</);
-  assert.doesNotMatch(pending, />NEW</);
+test('category charts are retired while profile graphs remain available', () => {
+  const fs = require('node:fs');
+  const read = file => fs.readFileSync(require.resolve('../' + file), 'utf8');
+  const app = read('public/app.js');
+  assert.doesNotMatch(app, /aiCharts|api\/charts/);
+  assert.match(app, /chartSeriesFor\(activeSongHistory/);
+  assert.match(app, /chartSeriesFor\(activeAlbumHistory/);
+  assert.doesNotMatch(read('server.js'), /chart_daily_streams|artistCachedAggCTE/);
+  assert.doesNotMatch(read('public/index.html'), /ai-charts-open/);
 });
 
 // ---------------------------------------------------------------------------

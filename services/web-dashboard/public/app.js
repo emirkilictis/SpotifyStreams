@@ -33,13 +33,6 @@ let showDetailedAnalysis = false;
 let loadingAlbumHistory = false;
 let currentArtistStats = null; // cached stats for the current artist
 let currentArtistRawStats = null; // cached daily/cumulative stats from /api/stats
-let aiChartsData = null;
-let aiChartsCategory = 'ai';
-const aiChartsCache = Object.create(null);
-let aiChartsPeriod = 'daily';
-let aiChartsKind = 'songs';
-let aiChartsOrigin = 'picker';
-const aiChartsRequests = new Map();
 
 // Artists that should only show the Albums view (no Songs tab)
 const ALBUM_ONLY_ARTISTS = new Set([
@@ -5351,10 +5344,6 @@ const dashboardWrapper = document.getElementById('dashboard-wrapper');
 const backToPickerBtn = document.getElementById('back-to-picker-btn');
 const artistSearchInput = document.getElementById('artist-search-input');
 const clearSearchBtn = document.getElementById('clear-search-btn');
-const aiChartsWrapper = document.getElementById('ai-charts-wrapper');
-const aiChartsGrid = document.getElementById('ai-charts-grid');
-const aiChartsStatus = document.getElementById('ai-charts-status');
-const aiChartsDate = document.getElementById('ai-charts-date');
 let artistSearchQuery = '';
 
 // ===== Picker kategori filtresi + "yeni eklendi" rozeti =====
@@ -5565,7 +5554,6 @@ async function enterDashboard(artistId, artistName) {
   
   // Hide picker, show dashboard
   pickerSection.classList.add('hidden');
-  if (aiChartsWrapper) aiChartsWrapper.classList.add('hidden');
   dashboardWrapper.classList.remove('hidden');
   
   // Set correct view based on artist type
@@ -5592,7 +5580,6 @@ async function enterDashboard(artistId, artistName) {
 // Go back to picker
 function showPicker() {
   dashboardWrapper.classList.add('hidden');
-  if (aiChartsWrapper) aiChartsWrapper.classList.add('hidden');
   pickerSection.classList.remove('hidden');
   applyArtistTheme(null); // Reset to the neutral landing theme (NOT any artist's theme)
   document.title = 'Spotify Streams - Fan Dashboard';
@@ -5608,250 +5595,9 @@ function showPicker() {
   renderPickerRoster();
 }
 
-// ===== Category Charts =====
 // This is a top-level view rather than another per-artist tab: it compares the
 // roster by category, so it stays reachable from both the picker and an artist
 // dashboard without changing the currently selected artist.
-const CHART_CATEGORY_LABELS = { ai: 'AI', male: 'Male', female: 'Female', kpop: 'K-pop', y2k: 'Y2K' };
-
-function aiChartDateLabel(period, data) {
-  if (!data) return 'Latest artist rankings';
-  const label = data.category_label || CHART_CATEGORY_LABELS[aiChartsCategory] || 'Artist';
-  // Weekly = the last completed Friday-to-Thursday tracking week.
-  if (period === 'weekly' && data.week_from && (data.week_through || data.through_date)) {
-    return `${label} · Week of ${formatDate(data.week_from)} – ${formatDate(data.week_through || data.through_date)}`;
-  }
-  if (period === 'thisweek' && data.this_week_from && data.this_week_through) {
-    const days = Number(data.this_week_days) || 0;
-    return `${label} · ${formatDate(data.this_week_from)} – ${formatDate(data.this_week_through)} · so far (${days} day${days === 1 ? '' : 's'})`;
-  }
-  return data.through_date ? `${label} · Streams for ${formatDate(data.through_date)}` : `Latest ${label} rankings`;
-}
-
-function aiChartRow(row, kind, period, metricsReady = true) {
-  const rank = Number(row.rank) || 0;
-  const image = escHtml(row.cover_url || row.artist_image_url || '/images/default.jpg');
-  const shape = kind === 'artists' ? ' is-artist' : '';
-  const meta = kind === 'songs'
-    ? [row.artist_name, row.subtitle].filter(Boolean).join(' · ')
-    : kind === 'artists'
-      ? (row.subtitle || 'Artist')
-      : (row.artist_name || row.subtitle || 'Artist');
-  const onChart = metricsReady ? (Number(row.periods_on_chart) || 1) : '…';
-  const atPeak = metricsReady ? (Number(row.periods_at_peak) || 1) : '…';
-  const peak = metricsReady ? (Number(row.peak_rank) || rank) : '…';
-  const previous = !metricsReady
-    ? '…'
-    : row.previous_rank == null
-      ? (onChart === 1 ? 'NEW' : 'RE')
-      : String(Number(row.previous_rank));
-  const periodWord = period === 'weekly' ? 'Weeks' : 'Days';
-  const previousLabel = period === 'weekly' ? 'LW' : 'YD';
-  // The open week isn't a chart week yet: no LW / weeks / peak to show.
-  const history = period === 'thisweek' ? '' : [
-    [previousLabel, previous],
-    [periodWord, String(onChart)],
-    ['Peak', String(peak)],
-    [`${periodWord} @ peak`, String(atPeak)],
-  ].map(([label, value]) => `<span><small>${label}</small><b>${value}</b></span>`).join('');
-  return `<li>
-    <button class="ai-chart-row${rank <= 3 ? ' is-top' : ''}" type="button"
-            data-artist="${escHtml(row.artist_id || '')}"
-            data-artist-name="${escHtml(row.artist_name || row.title || '')}">
-      <span class="ai-chart-rank-wrap"><small>No.</small><span class="ai-chart-rank rank-${rank}">${rank}</span></span>
-      <img class="ai-chart-cover${shape}" src="${image}" alt="" loading="lazy" decoding="async" data-image-fallback="/images/default.jpg">
-      <span class="ai-chart-copy">
-        <strong title="${escHtml(row.title)}">${escHtml(row.title)}</strong>
-        <small title="${escHtml(meta)}">${escHtml(meta)}</small>
-        <span class="ai-chart-history" aria-label="Chart history">${history}</span>
-      </span>
-      <span class="ai-chart-streams"><b>${formatNumber(row.streams)}</b><small>${period === 'weekly' ? 'weekly' : period === 'thisweek' ? 'this week' : 'daily'} streams</small></span>
-      <span class="ai-chart-arrow" aria-hidden="true">→</span>
-    </button>
-  </li>`;
-}
-
-function renderAiCharts() {
-  if (!aiChartsData || !aiChartsGrid) return;
-  // "This Week" exists only once the open week has a day in it.
-  const hasThisWeek = Number(aiChartsData.this_week_days) > 0 && !!aiChartsData.charts?.thisweek;
-  if (aiChartsPeriod === 'thisweek' && !hasThisWeek) aiChartsPeriod = 'weekly';
-  document.querySelectorAll('.ai-period-btn[data-period="thisweek"]').forEach((btn) => {
-    btn.classList.toggle('hidden', !hasThisWeek);
-  });
-  const period = aiChartsPeriod;
-  const bucket = aiChartsData.charts?.[period] || {};
-  const categoryLabel = aiChartsData.category_label || CHART_CATEGORY_LABELS[aiChartsCategory] || 'Artist';
-  document.querySelectorAll('.ai-category-btn').forEach((btn) => {
-    const active = btn.dataset.chartCategory === aiChartsCategory;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-  document.querySelectorAll('[data-category-name]').forEach((el) => {
-    el.textContent = categoryLabel;
-  });
-  document.querySelectorAll('.ai-period-btn').forEach((btn) => {
-    const active = btn.dataset.period === period;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-  document.querySelectorAll('[data-period-label]').forEach((el) => {
-    el.textContent = period === 'weekly' ? 'Weekly' : period === 'thisweek' ? 'This Week' : 'Daily';
-  });
-  document.querySelectorAll('.ai-kind-btn').forEach((btn) => {
-    const active = btn.dataset.kind === aiChartsKind;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-  document.querySelectorAll('[data-chart-kind]').forEach((card) => {
-    card.classList.toggle('hidden', card.dataset.chartKind !== aiChartsKind);
-  });
-  if (aiChartsDate) aiChartsDate.textContent = aiChartDateLabel(period, aiChartsData);
-
-  for (const kind of ['songs', 'artists', 'albums']) {
-    const list = document.getElementById(`ai-chart-${kind}`);
-    if (!list) continue;
-    const rows = Array.isArray(bucket[kind]) ? bucket[kind] : [];
-    list.innerHTML = rows.length
-      ? rows.map((row) => aiChartRow(row, kind, period, aiChartsData.metrics_complete !== false)).join('')
-      : '<li class="ai-chart-empty">No chart data yet.</li>';
-  }
-  if (aiChartsStatus) aiChartsStatus.classList.add('hidden');
-  aiChartsGrid.classList.remove('hidden');
-}
-
-async function loadAiCharts() {
-  const category = aiChartsCategory;
-  if (aiChartsCache[category]) {
-    aiChartsData = aiChartsCache[category];
-    renderAiCharts();
-    if (!aiChartsData.metrics_complete) loadAiChartMetrics(category);
-    return;
-  }
-  const requestKey = `${category}:current`;
-  if (aiChartsRequests.has(requestKey)) return aiChartsRequests.get(requestKey);
-  if (aiChartsStatus) {
-    aiChartsStatus.textContent = `Loading ${CHART_CATEGORY_LABELS[category]} charts…`;
-    aiChartsStatus.classList.remove('is-error', 'hidden');
-  }
-  if (aiChartsGrid) aiChartsGrid.classList.add('hidden');
-  const request = (async () => {
-    try {
-      const headers = {};
-      if (jcPasscode) headers['X-JC-Passcode'] = jcPasscode;
-      const res = await fetch(`/api/charts?category=${encodeURIComponent(category)}`, { headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      aiChartsCache[category] = data;
-      if (aiChartsCategory === category) {
-        aiChartsData = data;
-        renderAiCharts();
-      }
-      if (!data.metrics_complete) loadAiChartMetrics(category, headers);
-    } catch (err) {
-      console.error('Charts error:', err);
-      if (aiChartsStatus && aiChartsCategory === category) {
-        aiChartsStatus.textContent = 'Could not load the charts. Please try again.';
-        aiChartsStatus.classList.add('is-error');
-      }
-    } finally {
-      aiChartsRequests.delete(requestKey);
-    }
-  })();
-  aiChartsRequests.set(requestKey, request);
-  return request;
-}
-
-async function loadAiChartMetrics(category, suppliedHeaders = null) {
-  const requestKey = `${category}:metrics`;
-  if (aiChartsCache[category]?.metrics_complete || aiChartsRequests.has(requestKey)) return;
-  const request = (async () => {
-    try {
-      const headers = suppliedHeaders || {};
-      if (!suppliedHeaders && jcPasscode) headers['X-JC-Passcode'] = jcPasscode;
-      const res = await fetch(`/api/charts?category=${encodeURIComponent(category)}&metrics=1`, { headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      aiChartsCache[category] = data;
-      if (aiChartsCategory === category) {
-        aiChartsData = data;
-        renderAiCharts();
-      }
-    } catch (err) {
-      // The ranking itself is already usable. Leave the history cells in their
-      // loading state and retry on the next visit instead of hiding the chart.
-      console.error('Chart metrics error:', err);
-    } finally {
-      aiChartsRequests.delete(requestKey);
-    }
-  })();
-  aiChartsRequests.set(requestKey, request);
-}
-
-function showAiCharts() {
-  if (!aiChartsWrapper) return;
-  aiChartsOrigin = dashboardWrapper && !dashboardWrapper.classList.contains('hidden')
-    ? 'dashboard'
-    : 'picker';
-  pickerSection.classList.add('hidden');
-  dashboardWrapper.classList.add('hidden');
-  aiChartsWrapper.classList.remove('hidden');
-  applyArtistTheme(null);
-  document.title = 'Charts - Spotify Streams';
-  window.scrollTo(0, 0);
-  loadAiCharts();
-}
-
-function closeAiCharts() {
-  if (!aiChartsWrapper) return;
-  aiChartsWrapper.classList.add('hidden');
-  if (aiChartsOrigin === 'dashboard' && currentArtist) {
-    pickerSection.classList.add('hidden');
-    dashboardWrapper.classList.remove('hidden');
-    applyArtistTheme(currentArtist);
-    document.title = `${currentArtistName} Spotify Streams - Fan Dashboard`;
-    window.scrollTo(0, 0);
-    return;
-  }
-  showPicker();
-}
-
-document.querySelectorAll('.ai-charts-open-btn').forEach((btn) => btn.addEventListener('click', showAiCharts));
-document.getElementById('ai-charts-back-btn')?.addEventListener('click', closeAiCharts);
-document.querySelectorAll('.ai-category-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const category = btn.dataset.chartCategory;
-    if (!CHART_CATEGORY_LABELS[category] || category === aiChartsCategory) return;
-    aiChartsCategory = category;
-    aiChartsData = aiChartsCache[category] || null;
-    document.querySelectorAll('.ai-category-btn').forEach((item) => {
-      const active = item.dataset.chartCategory === category;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-selected', String(active));
-    });
-    loadAiCharts();
-  });
-});
-document.querySelectorAll('.ai-period-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    aiChartsPeriod = ['weekly', 'thisweek'].includes(btn.dataset.period) ? btn.dataset.period : 'daily';
-    renderAiCharts();
-  });
-});
-document.querySelectorAll('.ai-kind-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    aiChartsKind = ['songs', 'artists', 'albums'].includes(btn.dataset.kind) ? btn.dataset.kind : 'songs';
-    renderAiCharts();
-  });
-});
-if (aiChartsGrid) {
-  aiChartsGrid.addEventListener('click', (e) => {
-    const row = e.target.closest('.ai-chart-row');
-    if (!row || !row.dataset.artist) return;
-    enterDashboard(row.dataset.artist, row.dataset.artistName || 'Artist');
-  });
-}
-
 // Function to dynamically add JC Chasez to the dropdown selector
 // (The old JC-specific addJcToDropdown / unlockJcChasezUI helpers were removed:
 // locking is now generic — renderPickerRoster() rebuilds the cards + dropdown
@@ -6233,16 +5979,10 @@ function deriveThemeFromAccent(hex) {
   // picker. Only auto-enter active, unlocked artists; locked ones still need the code.
   try {
     const params = new URLSearchParams(location.search);
-    const chartView = ['charts', 'ai-charts'].includes(params.get('view'));
-    if (chartView) {
-      const category = params.get('category');
-      if (CHART_CATEGORY_LABELS[category]) aiChartsCategory = category;
-      showAiCharts();
-    }
     const want = (params.get('artist') || '')
       .replace('spotify:artist:', '').trim();
     const a = want && byId[want];
-    if (!chartView && a && a.active !== false && !isArtistLocked(want)) {
+    if (a && a.active !== false && !isArtistLocked(want)) {
       enterDashboard(want, a.name);
     }
   } catch (_) { /* on any error the picker remains as the fallback */ }

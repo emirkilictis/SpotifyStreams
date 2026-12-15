@@ -1,0 +1,30 @@
+name: Stream retention
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stream-retention
+  cancel-in-progress: false
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: services/web-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: services/web-dashboard/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Measure database and report retention capacity
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DB_SSL_CA: ${{ secrets.DB_SSL_CA }}
+        run: node scripts/stream-retention.js
