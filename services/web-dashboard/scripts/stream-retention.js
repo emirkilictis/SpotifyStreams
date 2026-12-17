@@ -15,9 +15,9 @@ async function compact(db, { apply = false, retireCharts = false } = {}) {
   if (Number(initial.total) < triggerBytes && !retireCharts) {
     return { bytes: Number(initial.total), action: 'below threshold' };
   }
-  await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ');
+  await db.query('BEGIN ISOLATION LEVEL READ COMMITTED');
   try {
-    await db.query("SET LOCAL lock_timeout = '3s'; SET LOCAL statement_timeout = '240s'; SET LOCAL max_parallel_workers_per_gather = 0");
+    await db.query("SET LOCAL lock_timeout = '3s'; SET LOCAL statement_timeout = '900s'; SET LOCAL max_parallel_workers_per_gather = 0; SET LOCAL work_mem = '32MB'");
     if (apply) {
       const { rows: [scraper] } = await db.query(
         "SELECT status, updated_at FROM scraper_status WHERE id=1");
@@ -38,19 +38,23 @@ async function compact(db, { apply = false, retireCharts = false } = {}) {
       await db.query('ROLLBACK');
       return { bytes: Number(size.total), action: 'below threshold' };
     }
+    await db.query(`CREATE TEMP TABLE retention_candidates ON COMMIT DROP AS
+      ${scope} SELECT id FROM plan WHERE decision='review'`, [jt, ids]);
+    await db.query('CREATE UNIQUE INDEX ON retention_candidates (id)');
+    await db.query('ANALYZE retention_candidates');
     await db.query(`CREATE TEMP TABLE removable ON COMMIT DROP AS
-      ${scope}, ranked AS (
+      WITH ranked AS (
         SELECT ss.id, ss.song_id, ss.recorded_date, ss.baseline_only,
           row_number() OVER (PARTITION BY ss.song_id ORDER BY ss.recorded_date DESC, ss.id DESC) AS recent_rank,
           row_number() OVER (PARTITION BY ss.song_id ORDER BY ss.recorded_date, ss.id) AS first_rank,
           row_number() OVER (PARTITION BY ss.song_id ORDER BY ss.stream_count DESC, ss.recorded_date DESC, ss.id DESC) AS peak_rank,
           row_number() OVER (PARTITION BY ss.song_id, ss.recorded_date >= CURRENT_DATE - 35
             ORDER BY ss.recorded_date DESC, ss.id DESC) AS boundary_rank
-        FROM public.stream_stats ss JOIN plan p ON p.id=ss.song_id AND p.decision='review'
+        FROM public.stream_stats ss JOIN retention_candidates p ON p.id=ss.song_id
       )
       SELECT id, recorded_date FROM ranked
       WHERE recorded_date < CURRENT_DATE - 35 AND recent_rank > 8
-        AND first_rank > 2 AND peak_rank > 1 AND boundary_rank > 1 AND NOT baseline_only`, [jt, ids]);
+        AND first_rank > 2 AND peak_rank > 1 AND boundary_rank > 1 AND NOT baseline_only`);
 
     const { rows: [counts] } = await db.query(`SELECT
       (SELECT count(*) FROM public.stream_stats) AS total,
