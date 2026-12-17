@@ -24,9 +24,6 @@ CREATE TABLE IF NOT EXISTS stream_stats (
   recorded_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX IF NOT EXISTS idx_stream_stats_song_recorded
-  ON stream_stats (song_id, recorded_date DESC);
-
 -- Aynı gün için tek kayıt garantisi (upsert hedefi)
 CREATE UNIQUE INDEX IF NOT EXISTS idx_stream_stats_song_day
   ON stream_stats (song_id, recorded_date);
