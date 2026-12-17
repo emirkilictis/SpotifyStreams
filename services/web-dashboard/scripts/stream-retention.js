@@ -26,12 +26,12 @@ async function compact(db, { apply = false, retireCharts = false } = {}) {
         await db.query('ROLLBACK');
         return { bytes: Number(initial.total), action: 'deferred while scraper is active' };
       }
-      // Freeze the classification and observations while replacing table contents.
+      // Freeze classification and observations while selecting and deleting rows.
       await db.query(`LOCK TABLE public.songs, public.albums, public.tracked_artists,
         public.extra_scrape_albums, public.extra_artist_songs, public.album_extra_tracks,
         public.album_profile_settings, public.album_track_pins, public.album_hidden_tracks,
         public.hidden_songs, public.manual_merges, public.playlist_imports IN SHARE MODE`);
-      await db.query('LOCK TABLE public.stream_stats IN ACCESS EXCLUSIVE MODE');
+      await db.query('LOCK TABLE public.stream_stats IN SHARE ROW EXCLUSIVE MODE');
     }
     const { rows: [size] } = await db.query(sizeSQL);
     if (Number(size.total) < triggerBytes && !retireCharts) {
@@ -72,20 +72,11 @@ async function compact(db, { apply = false, retireCharts = false } = {}) {
     }
 
     if (remove) {
-      await db.query(`CREATE TEMP TABLE kept (LIKE public.stream_stats) ON COMMIT DROP`);
-      await db.query(`INSERT INTO kept
-        SELECT ss.* FROM public.stream_stats ss LEFT JOIN
-          (SELECT id FROM removable ORDER BY recorded_date, id LIMIT $1) cut USING(id)
-        WHERE cut.id IS NULL ORDER BY ss.id`, [remove]);
-      const { rows: [check] } = await db.query('SELECT count(*) AS count FROM kept');
-      if (Number(check.count) !== Number(counts.total) - remove) throw Error('Unexpected retained row count');
-      await db.query('TRUNCATE public.stream_stats CONTINUE IDENTITY');
-      const result = await db.query('INSERT INTO public.stream_stats SELECT * FROM kept ORDER BY id');
-      if (result.rowCount !== Number(check.count)) throw Error('Incomplete rebuild');
-      const { rows: [proof] } = await db.query(`SELECT EXISTS (
-        SELECT FROM public.stream_stats ss FULL JOIN kept k USING(id)
-        WHERE ROW(ss.*) IS DISTINCT FROM ROW(k.*)) AS mismatch`);
-      if (proof.mismatch) throw Error('Rebuilt history differs from retained observations');
+      const deleted = await db.query(`WITH cut AS MATERIALIZED (
+        SELECT id FROM removable ORDER BY recorded_date, id LIMIT $1
+      )
+      DELETE FROM public.stream_stats ss USING cut WHERE ss.id=cut.id`, [remove]);
+      if (deleted.rowCount !== remove) throw Error('Unexpected deleted row count');
     }
     if (retireCharts) await db.query('DROP MATERIALIZED VIEW IF EXISTS public.chart_daily_streams');
     await db.query('COMMIT');
@@ -99,16 +90,41 @@ async function compact(db, { apply = false, retireCharts = false } = {}) {
   }
 }
 
-module.exports = { compact };
+// Commit deletion before maintenance so old pages can be reused. Work on
+// one index at a time, and only rewrite the heap if still above the target.
+async function reclaim(db) {
+  await db.query("SET statement_timeout='900s'; SET lock_timeout='3s'; SET maintenance_work_mem='32MB'");
+  await db.query('VACUUM (ANALYZE, TRUNCATE ON) public.stream_stats');
+  for (const index of ['idx_stream_stats_song_day', 'stream_stats_pkey']) {
+    if (Number((await db.query(sizeSQL)).rows[0].total) <= targetBytes) break;
+    await db.query(`REINDEX INDEX CONCURRENTLY public.${index}`);
+  }
+  const {rows: [size]} = await db.query(sizeSQL);
+  if (Number(size.total) <= targetBytes) return size;
+  // VACUUM FULL uses a single heap rewrite with no application-level staging
+  // copy. Fail closed if the provider still cannot allocate that rewrite.
+  try {
+    await db.query('VACUUM (FULL, ANALYZE) public.stream_stats');
+  } catch (error) {
+    if (!['53100', '55P03'].includes(error.code)) throw error;
+    return { ...(await db.query(sizeSQL)).rows[0], action: 'deferred physical rewrite', reason: error.code };
+  }
+  return (await db.query(sizeSQL)).rows[0];
+}
+
+module.exports = { compact, reclaim };
 if (require.main === module) {
   const db = new Client({ ...databaseConfig(), connectionTimeoutMillis: 8000 });
   (async () => {
     await db.connect();
     try {
-      console.log(await compact(db, {
-        apply: process.argv.includes('--apply'),
+      const apply = process.argv.includes('--apply');
+      const result = await compact(db, {
+        apply,
         retireCharts: process.argv.includes('--retire-charts'),
-      }));
+      });
+      console.log(result);
+      if (apply && !result.action) console.log(await reclaim(db));
     } finally {
       await db.end();
     }
